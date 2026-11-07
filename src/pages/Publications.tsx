@@ -71,6 +71,21 @@ const sections: Section[] = [
         },
       },
       {
+        tag: "WACV 2027 Workshop",
+        title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
+        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
+        arxiv: "https://arxiv.org/abs/2610.40913",
+        figure: {
+          file: "coupled",
+          name: "Coupled or Independent?",
+          label: "System overview · Figure 1",
+          caption:
+            "The perturbed image reaches the tool channel (segmentation, BiomedCLIP retrieval) and the reasoning channel (a frozen reasoner in a ReAct loop); only the pipeline order differs. Under full-image retrieval the channels disagree and the check fires; under crop-first retrieval both fail alike and the check stays silent. The retrieved tiles and predictions illustrate modal experimental outcomes, not a logged end-to-end execution.",
+          alt: "System diagram comparing full-image and crop-first retrieval in an agentic medical vision pipeline, with a disagreement check between tool and reasoning channels.",
+        },
+      },
+      {
         tag: "BECITHCON 2026",
         title:
           "SleepEffFormer: Efficient CNN-Transformer with Transition-Aware Smoothing for Single-Channel EEG Sleep Stage Classification",
@@ -132,7 +147,7 @@ const sections: Section[] = [
   {
     status: "Under Review",
     icon: Clock,
-    blurb: "Submitted to IEEE ISBI 2027 and WACV 2027 workshops.",
+    blurb: "Submitted to IEEE ISBI 2027.",
     papers: [
       {
         tag: "ISBI 2027",
@@ -179,21 +194,6 @@ const sections: Section[] = [
           caption:
             "(a) A semi-orthogonal basis splits the latent into a patient-identity residual and a clinical complement. (b) The decoder is trained on cross-patient residual swaps. (c) A metric loss makes the residual patient-discriminative while a spatial adversary suppresses identity in the clinical complement. The output card is schematic, not a model prediction.",
           alt: "Architecture diagram of LAPIS: latent decomposition, replacement-aware training, and identity residual learning on chest radiographs.",
-        },
-      },
-      {
-        tag: "WACV 2027 Workshop",
-        title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
-        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
-        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
-        arxiv: "https://arxiv.org/abs/2610.40913",
-        figure: {
-          file: "coupled",
-          name: "Coupled or Independent?",
-          label: "System overview · Figure 1",
-          caption:
-            "The perturbed image reaches the tool channel (segmentation, BiomedCLIP retrieval) and the reasoning channel (a frozen reasoner in a ReAct loop); only the pipeline order differs. Under full-image retrieval the channels disagree and the check fires; under crop-first retrieval both fail alike and the check stays silent. The retrieved tiles and predictions illustrate modal experimental outcomes, not a logged end-to-end execution.",
-          alt: "System diagram comparing full-image and crop-first retrieval in an agentic medical vision pipeline, with a disagreement check between tool and reasoning channels.",
         },
       },
     ],
