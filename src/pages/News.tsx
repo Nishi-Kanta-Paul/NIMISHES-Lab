@@ -30,16 +30,16 @@ const kindStyles: Record<NewsKind, { icon: LucideIcon; badge: string; icon_color
 
 const updates: { date: string; kind: NewsKind; title: string; desc: string }[] = [
   {
-    date: "July 2026",
+    date: "November 2026",
     kind: "Acceptance",
-    title: "DR-LiteNet accepted at iCONEECT 2026",
-    desc: "Our lightweight explainable hybrid CNN for imbalanced multi-grade classification was accepted at the 1st International Conference on Next-Generation Electrical & Electronics, Computer Systems, and Technologies.",
+    title: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027",
+    desc: "Our method for adapting frozen vision models to underwater images, which measures where the domain gap appears inside the encoder and allocates a fixed LoRA budget accordingly, was accepted at the 5th Workshop on Maritime Computer Vision (MaCVi) at IEEE/CVF WACV 2027.",
   },
   {
-    date: "June 2026",
+    date: "November 2026",
     kind: "Acceptance",
-    title: "SleepEffFormer and WaveFoG accepted at IEEE BECITHCON 2026",
-    desc: "Both signal-modelling papers were accepted at the 5th IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health, to be presented in Dhaka on 4-5 September 2026.",
+    title: "“Coupled or Independent?” accepted at the FABRIC Workshop, IEEE/CVF WACV 2027",
+    desc: "Our study of agentic medical vision systems, which tests whether comparing a tool-using agent's tool outputs with its reasoning can catch a shared visual fault, was accepted at the Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC) at IEEE/CVF WACV 2027.",
   },
   {
     date: "April 2026",

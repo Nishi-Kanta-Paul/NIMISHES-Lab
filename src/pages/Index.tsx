@@ -43,8 +43,8 @@ const researchAreas = [
 
 
 const news = [
-  { date: "Jul 2026", text: "DR-LiteNet accepted at iCONEECT 2026" },
-  { date: "Jun 2026", text: "SleepEffFormer and WaveFoG accepted at IEEE BECITHCON 2026" },
+  { date: "Nov 2026", text: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027" },
+  { date: "Nov 2026", text: "“Coupled or Independent?” accepted at the FABRIC Workshop, IEEE/CVF WACV 2027" },
   { date: "Apr 2026", text: "NIMISHES Lab officially launches as an independent research initiative" },
 ];
 
