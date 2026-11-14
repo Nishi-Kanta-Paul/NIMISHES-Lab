@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -28,6 +29,8 @@ type Member = {
   role?: string;
   affiliation?: string;
   location?: string;
+  /** Country of the member's institution, used by the country filter. */
+  country?: string;
   image?: string;
   /** Short intro, used sparingly - most cards keep to name/role/affiliation. */
   bio?: string;
@@ -53,6 +56,8 @@ type Group = {
   icon: LucideIcon;
   blurb: string;
   columns: string;
+  /** Show country filter buttons above this group's cards. */
+  filterByCountry?: boolean;
   members: Member[];
 };
 
@@ -77,6 +82,15 @@ const groups: Group[] = [
           facebook: "https://www.facebook.com/shihabul.shovo",
         },
       },
+      {
+        name: "Farhana Hossain Swarnali",
+        role: "Lead Researcher",
+        affiliation: "PhD Student, University of Utah",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=IoIfBloAAAAJ&hl=en",
+          linkedin: "https://www.linkedin.com/in/farhanaswarnali/",
+        },
+      },
     ],
   },
   {
@@ -84,6 +98,7 @@ const groups: Group[] = [
     icon: UserRound,
     blurb: "Researchers at institutions in the United States, the United Arab Emirates, and France who have co-authored our work.",
     columns: "sm:grid-cols-2",
+    filterByCountry: true,
     members: [
       // {
         // name: "Camila Gonz\u00e1lez",
@@ -112,6 +127,7 @@ const groups: Group[] = [
         name: "Asma Jodeiri Akbarfam",
         role: "Assistant Professor",
         affiliation: "Washington State University",
+        country: "United States",
         image: "/Profile/ProfAsma.png",
         links: {
           scholar: "https://scholar.google.com/citations?user=i87DIwIAAAAJ&hl=en",
@@ -122,6 +138,7 @@ const groups: Group[] = [
         name: "Shereen Ismail",
         role: "Research Scientist",
         affiliation: "Merit Network, University of Michigan",
+        country: "United States",
         image: "/Profile/DrShereen.png",
         links: {
           scholar: "https://scholar.google.com/citations?user=zlzGrwIAAAAJ&hl=en",
@@ -132,8 +149,8 @@ const groups: Group[] = [
         name: "Jamil Fayyad",
         role: "Assistant Professor, Dept. of Electrical Engineering",
         affiliation: "American University of Sharjah, United Arab Emirates",
+        country: "United Arab Emirates",
         image: "/Profile/JamilFayyad.png",
-        bio: "PhD in computer vision from the University of British Columbia; researches trustworthy perception for vision and vision-language systems under distribution shift, out-of-distribution detection, and uncertainty quantification.",
         links: {
           scholar: "https://scholar.google.ca/citations?user=zCvXxewAAAAJ&hl=en",
           linkedin: "https://www.linkedin.com/in/jamilfayyad/",
@@ -145,8 +162,8 @@ const groups: Group[] = [
         name: "Md Mostafijur Rahman",
         role: "Assistant Professor (Tenure-Track), Dept. of Electrical & Computer Engineering",
         affiliation: "Texas Tech University, United States",
+        country: "United States",
         image: "/Profile/MostafijurRahman.png",
-        bio: "PhD in electrical and computer engineering from The University of Texas at Austin; builds efficient, trustworthy AI for biomedical imaging and computer vision, with work at CVPR, NeurIPS, MICCAI, and ICCV.",
         links: {
           email: "mostafijur.rahman@utexas.edu",
           scholar: "https://scholar.google.com/citations?user=e0SzHPMAAAAJ",
@@ -159,6 +176,7 @@ const groups: Group[] = [
         name: "Xiaomin Lin",
         role: "Assistant Professor",
         affiliation: "University of South Florida",
+        country: "United States",
         image: "/Profile/XiaominLin.png",
         links: {
           scholar: "https://scholar.google.com/citations?user=nudP80UAAAAJ&hl=en",
@@ -168,6 +186,7 @@ const groups: Group[] = [
         name: "Trung Tien Dong",
         role: "PhD Student, Electrical & Computer Engineering",
         affiliation: "University of South Florida",
+        country: "United States",
         image: "/Profile/TrungTienDong.png",
         links: {
           scholar: "https://scholar.google.com/citations?user=G8nWNPsAAAAJ&hl=en",
@@ -177,8 +196,8 @@ const groups: Group[] = [
         name: "Dwarikanath Mahapatra",
         role: "Assistant Professor, Dept. of Computer Science",
         affiliation: "Khalifa University, Abu Dhabi, United Arab Emirates",
+        country: "United Arab Emirates",
         image: "/Profile/DwarikanathMahapatra.png",
-        bio: "PhD from the National University of Singapore; formerly at ETH Zurich, IBM Research Australia, and the Inception Institute of AI; works on medical image analysis, multimodal LLMs, and trustworthy AI, with 100+ papers and 15 patents.",
         links: {
           email: "dwarikanath.mahapatra@ku.ac.ae",
           scholar: "https://scholar.google.com/citations?user=j5K7HPoAAAAJ&hl=en",
@@ -189,8 +208,8 @@ const groups: Group[] = [
         name: "Désiré Sidibé",
         role: "Professor, IBISC Laboratory",
         affiliation: "Université d'Évry – Paris-Saclay, France",
+        country: "France",
         image: "/Profile/DesireSidibe.png",
-        bio: "Deputy director of the ED STIC doctoral school at Université Paris-Saclay and Associate Editor of IEEE RA-L; works on computer vision and machine learning for segmentation, detection, tracking, medical image analysis, and autonomous vehicles.",
         links: {
           scholar: "https://scholar.google.com/citations?user=RuWlFUsAAAAJ&hl=en",
           linkedin: "https://www.linkedin.com/in/d%C3%A9sir%C3%A9-sidibe-0860024/",
@@ -260,101 +279,154 @@ const Avatar = ({ member, size = "md" }: { member: Member; size?: "md" | "lg" })
   );
 };
 
-const People = () => (
-  <Layout>
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <SectionHeading
-          title="People"
-          subtitle="A small, distributed team of researchers and collaborators building efficient, explainable AI"
-        />
+const ALL = "All";
 
-        {/* Founder */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-5xl mx-auto mb-16"
-        >
-          <div className="relative p-8 rounded-2xl bg-card border border-border overflow-hidden card-interactive">
-            <div
-              className="absolute inset-0 opacity-60 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "radial-gradient(ellipse 50% 80% at 8% 0%, hsl(199 89% 48% / 0.10), transparent 70%)",
-              }}
-            />
-            <div className="relative flex flex-col sm:flex-row gap-7 items-start">
-              <Avatar member={founder} size="lg" />
-              <div className="flex-1">
-                <h3 className="font-heading font-bold text-2xl">{founder.name}</h3>
-                <p className="text-primary text-sm font-medium mt-1">{founder.role}</p>
-                <p className="text-sm text-muted-foreground">{founder.affiliation}</p>
-                {founder.location && <p className="text-sm text-muted-foreground mt-0.5">{founder.location}</p>}
-                <ProfileLinks links={founder.links} name={founder.name} />
+const membersFor = (group: Group, country: string) =>
+  group.filterByCountry && country !== ALL ? group.members.filter((m) => m.country === country) : group.members;
+
+/** "All" plus one button per country, most co-authors first. */
+const CountryFilter = ({
+  group,
+  active,
+  onChange,
+}: {
+  group: Group;
+  active: string;
+  onChange: (country: string) => void;
+}) => {
+  const counts = new Map<string, number>();
+  for (const m of group.members) if (m.country) counts.set(m.country, (counts.get(m.country) ?? 0) + 1);
+  const options = [
+    { label: ALL, count: group.members.length },
+    ...[...counts]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([label, count]) => ({ label, count })),
+  ];
+
+  return (
+    <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={`Filter ${group.title.toLowerCase()} by country`}>
+      {options.map((o) => {
+        const on = active === o.label;
+        return (
+          <button
+            key={o.label}
+            type="button"
+            onClick={() => onChange(o.label)}
+            aria-pressed={on}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              on
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+            }`}
+          >
+            {o.label} <span className={on ? "opacity-80" : "opacity-70"}>({o.count})</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+const People = () => {
+  const [country, setCountry] = useState(ALL);
+
+  return (
+    <Layout>
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <SectionHeading
+            title="People"
+            subtitle="A small, distributed team of researchers and collaborators building efficient, explainable AI"
+          />
+
+          {/* Founder */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-5xl mx-auto mb-16"
+          >
+            <div className="relative p-8 rounded-2xl bg-card border border-border overflow-hidden card-interactive">
+              <div
+                className="absolute inset-0 opacity-60 pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 80% at 8% 0%, hsl(199 89% 48% / 0.10), transparent 70%)",
+                }}
+              />
+              <div className="relative flex flex-col sm:flex-row gap-7 items-start">
+                <Avatar member={founder} size="lg" />
+                <div className="flex-1">
+                  <h3 className="font-heading font-bold text-2xl">{founder.name}</h3>
+                  <p className="text-primary text-sm font-medium mt-1">{founder.role}</p>
+                  <p className="text-sm text-muted-foreground">{founder.affiliation}</p>
+                  {founder.location && <p className="text-sm text-muted-foreground mt-0.5">{founder.location}</p>}
+                  <ProfileLinks links={founder.links} name={founder.name} />
+                </div>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Groups */}
-        <div className="max-w-5xl mx-auto space-y-14">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <div className="flex items-center gap-2 mb-1">
-                <group.icon className="h-5 w-5 text-primary" />
-                <h3 className="font-heading font-semibold text-xl">{group.title}</h3>
-                <span className="text-xs text-muted-foreground">({group.members.length})</span>
-              </div>
-              <p className="text-sm text-muted-foreground mb-6">{group.blurb}</p>
+          {/* Groups */}
+          <div className="max-w-5xl mx-auto space-y-14">
+            {groups.map((group) => (
+              <div key={group.title}>
+                <div className="flex items-center gap-2 mb-1">
+                  <group.icon className="h-5 w-5 text-primary" />
+                  <h3 className="font-heading font-semibold text-xl">{group.title}</h3>
+                  <span className="text-xs text-muted-foreground">({group.members.length})</span>
+                </div>
+                <p className={`text-sm text-muted-foreground ${group.filterByCountry ? "mb-4" : "mb-6"}`}>{group.blurb}</p>
+                {group.filterByCountry && <CountryFilter group={group} active={country} onChange={setCountry} />}
 
-              <div className={`grid grid-cols-1 ${group.columns} gap-5`}>
-                {group.members.map((member, i) => (
-                  <motion.div
-                    key={member.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: i * 0.06 }}
-                    className="p-5 rounded-xl bg-card border border-border card-interactive h-full"
-                  >
-                    <div className="flex items-start gap-4 h-full">
-                      <Avatar member={member} />
-                      <div className="min-w-0 flex-1 flex flex-col self-stretch">
-                        <p className="font-heading font-semibold leading-snug">{member.name}</p>
-                        {member.role && <p className="text-sm text-primary mt-0.5">{member.role}</p>}
-                        {member.affiliation && (
-                          <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">{member.affiliation}</p>
-                        )}
-                        {member.location && (
-                          <p className="text-sm text-muted-foreground mt-0.5">{member.location}</p>
-                        )}
-                        {member.bio && (
-                          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{member.bio}</p>
-                        )}
-                        <div className="mt-auto">
-                          <ProfileLinks links={member.links} name={member.name} />
+                <div className={`grid grid-cols-1 ${group.columns} gap-5`}>
+                  {membersFor(group, country).map((member, i) => (
+                    <motion.div
+                      key={member.name}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.45, delay: i * 0.06 }}
+                      className="p-5 rounded-xl bg-card border border-border card-interactive h-full"
+                    >
+                      <div className="flex items-start gap-4 h-full">
+                        <Avatar member={member} />
+                        <div className="min-w-0 flex-1 flex flex-col self-stretch">
+                          <p className="font-heading font-semibold leading-snug">{member.name}</p>
+                          {member.role && <p className="text-sm text-primary mt-0.5">{member.role}</p>}
+                          {member.affiliation && (
+                            <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">{member.affiliation}</p>
+                          )}
+                          {member.location && (
+                            <p className="text-sm text-muted-foreground mt-0.5">{member.location}</p>
+                          )}
+                          {member.bio && (
+                            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{member.bio}</p>
+                          )}
+                          <div className="mt-auto">
+                            <ProfileLinks links={member.links} name={member.name} />
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <p className="max-w-5xl mx-auto text-sm text-muted-foreground mt-14 text-center">
-          Interested in joining or collaborating? See{" "}
-          <Link to="/join" className="text-primary hover:underline">
-            Join Us
-          </Link>
-          .
-        </p>
-      </div>
-    </section>
-  </Layout>
-);
+          <p className="max-w-5xl mx-auto text-sm text-muted-foreground mt-14 text-center">
+            Interested in joining or collaborating? See{" "}
+            <Link to="/join" className="text-primary hover:underline">
+              Join Us
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </Layout>
+  );
+};
 
 export default People;
