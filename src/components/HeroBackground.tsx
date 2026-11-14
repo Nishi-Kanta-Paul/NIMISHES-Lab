@@ -51,9 +51,10 @@ const HeroBackground = () => (
       }}
     />
 
-    {/* Network graph */}
+    {/* Network graph. Hidden from xl up, where the hero shows AgentPipelineVisual
+        and the extra network lines would compete with it. */}
     <svg
-      className="absolute inset-0 w-full h-full"
+      className="absolute inset-0 w-full h-full xl:hidden"
       viewBox="0 0 100 100"
       preserveAspectRatio="xMidYMid slice"
     >

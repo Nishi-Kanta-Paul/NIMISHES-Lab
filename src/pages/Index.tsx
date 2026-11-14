@@ -4,6 +4,7 @@ import { Network, Cpu, Eye, Lightbulb, ArrowRight, Newspaper, Users, FileText, G
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 import HeroBackground from "@/components/HeroBackground";
+import AgentPipelineVisual from "@/components/AgentPipelineVisual";
 
 const researchAreas = [
   {
@@ -67,7 +68,7 @@ const Index = () => (
     {/* Hero */}
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       <HeroBackground />
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 xl:grid xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:items-center xl:gap-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,6 +106,7 @@ const Index = () => (
             </Link>
           </div>
         </motion.div>
+        <AgentPipelineVisual className="hidden xl:block" />
       </div>
     </section>
 

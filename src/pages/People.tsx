@@ -86,6 +86,7 @@ const groups: Group[] = [
         name: "Farhana Hossain Swarnali",
         role: "Lead Researcher",
         affiliation: "PhD Student, University of Utah",
+        image: "/Profile/Swarnali.jpg",
         links: {
           scholar: "https://scholar.google.com/citations?user=IoIfBloAAAAJ&hl=en",
           linkedin: "https://www.linkedin.com/in/farhanaswarnali/",

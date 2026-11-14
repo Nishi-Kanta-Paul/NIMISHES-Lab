@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
-import { Network, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import LogoMark from "./LogoMark";
+import LogoWordmark from "./LogoWordmark";
 
 const Footer = () => (
   <footer className="border-t border-border bg-card/50 mt-20">
     <div className="container mx-auto px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Network className="h-6 w-6 text-primary" />
-            <span className="font-heading font-bold">NIMISHES Lab</span>
+          <div className="flex items-center gap-3">
+            <LogoMark className="h-10 shrink-0" />
+            <LogoWordmark className="h-8 shrink-0" />
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
             An independent AI and machine learning research lab building efficient, explainable models for high-stakes domains.
