@@ -79,7 +79,6 @@ const groups: Group[] = [
           linkedin: "https://www.linkedin.com/in/shihabul-islam-shovo/",
           github: "https://github.com/Shihabul-Shuvo/",
           website: "https://shihabul-shuvo.github.io/",
-          facebook: "https://www.facebook.com/shihabul.shovo",
         },
       },
       {
