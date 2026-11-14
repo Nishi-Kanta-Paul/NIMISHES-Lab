@@ -81,7 +81,7 @@ const Index = () => (
             NIMISHES <span className="gradient-text">Lab</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-5 max-w-2xl">
-            We build efficient, explainable deep learning systems for high-stakes decisions  models small enough to deploy, transparent enough to trust, and evaluated honestly enough to believe.
+            We build efficient, explainable deep learning systems and agentic AI for medicine and other high-stakes decisions: models small enough to deploy, transparent enough to trust, and evaluated honestly enough to believe.
           </p>
           <Link
             to="/people"
