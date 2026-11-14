@@ -1,15 +1,25 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Network, Cpu, Eye, Lightbulb, ArrowRight, Newspaper, Users, FileText, Globe } from "lucide-react";
+import { Network, Cpu, Eye, Lightbulb, ArrowRight, Newspaper, Users, FileText, Globe, Bot, Combine } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 import HeroBackground from "@/components/HeroBackground";
 
 const researchAreas = [
   {
+    icon: Bot,
+    title: "Agentic AI in the Medical Domain",
+    desc: "Tool-using vision-language agents for clinical tasks, and whether their built-in checks catch the errors that matter.",
+  },
+  {
+    icon: Combine,
+    title: "Foundation Model Adaptation & Distillation",
+    desc: "LoRA adaptation of frozen encoders and privileged distillation into compact models that need only one modality at inference.",
+  },
+  {
     icon: Network,
     title: "Deep Learning Architectures",
-    desc: "CNNs, Transformers, and state-space models, combined through attention, gating, and multi-branch fusion.",
+    desc: "CNN-Transformer hybrids and multi-branch encoders, combined through attention, gating, and feature fusion.",
   },
   {
     icon: Cpu,
@@ -19,7 +29,7 @@ const researchAreas = [
   {
     icon: Eye,
     title: "Vision & Signal Intelligence",
-    desc: "Segmentation and classification on medical images, alongside EEG, IMU, and other sensor streams.",
+    desc: "Chest X-ray, retinal, and underwater imaging, alongside EEG, fMRI, and wearable sensor signals.",
   },
   {
     icon: Lightbulb,
@@ -116,7 +126,7 @@ const Index = () => (
     <section id="research-areas" className="py-20 scroll-mt-16">
       <div className="container mx-auto px-4">
         <SectionHeading title="Research Areas" subtitle="The core areas of machine learning we work in, from architecture design to evaluation methodology" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {researchAreas.map((area, i) => (
             <motion.div
               key={area.title}

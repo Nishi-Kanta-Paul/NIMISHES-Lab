@@ -1,85 +1,83 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Network, Shrink, Layers, Cpu, Eye, Activity, Lightbulb, Scale, ShieldCheck, FlaskConical, FileText, ArrowRight } from "lucide-react";
+import { Network, Shrink, Layers, Cpu, Eye, Activity, Lightbulb, Scale, ShieldCheck, FlaskConical, FileText, ArrowRight, Bot, Combine, type LucideIcon } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 
-const areas = [
+type PaperRef = { name: string; link?: string };
+
+const pub = {
+  coupled: { name: "Coupled or Independent?", link: "https://arxiv.org/abs/2610.40913" },
+  aquaProbe: { name: "AquaProbe", link: "https://arxiv.org/abs/2610.40900" },
+  sleepEffFormer: { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
+  waveFoG: { name: "WaveFoG", link: "/papers/WaveFoG.pdf" },
+  drLiteNet: { name: "DR-LiteNet", link: "/papers/DR-LiteNet.pdf" },
+  apedCxr: { name: "APED-CXR", link: "https://arxiv.org/abs/2610.29740" },
+  band2Net: { name: "Band2Net", link: "https://arxiv.org/abs/2611.01548" },
+  lapis: { name: "LAPIS", link: "https://arxiv.org/abs/2610.40722" },
+  forensiBlock: { name: "Anomaly-Aware ForensiBlock" },
+} satisfies Record<string, PaperRef>;
+
+const areas: { icon: LucideIcon; title: string; desc: string; papers: PaperRef[] }[] = [
+  {
+    icon: Bot,
+    title: "Agentic AI in the Medical Domain",
+    desc: "Tool-using vision-language agents for clinical tasks, built from segmentation, contrastive retrieval, and an iterative reasoner. We test whether exposing intermediate tool outputs makes these agents safer in practice: how a single visual fault spreads across the tool and reasoning channels, and when agreement between the two hides a joint failure instead of confirming a correct answer.",
+    papers: [pub.coupled],
+  },
+  {
+    icon: Combine,
+    title: "Foundation Model Adaptation & Distillation",
+    desc: "Moving what large, frozen, or privileged models know into small models that can be deployed. This covers parameter-efficient adaptation, where a fixed LoRA budget is spread across a frozen encoder according to where the domain gap is measured to appear, and privileged distillation, where radiology reports or fMRI guide training but the deployed model needs only the image or the EEG.",
+    papers: [pub.aquaProbe, pub.apedCxr, pub.band2Net],
+  },
   {
     icon: Network,
     title: "Deep Learning Architectures",
-    desc: "Designing and analysing neural architectures  convolutional, recurrent, Transformer, and state-space models  with a focus on attention, gating, and multi-branch fusion as mechanisms for combining heterogeneous representations.",
-    papers: [
-      { name: "AquaProbe", link: "https://arxiv.org/abs/2610.40900" },
-      { name: "WaveFoG", link: "/papers/WaveFoG.pdf" },
-    ],
+    desc: "Designing neural architectures, from CNN-Transformer hybrids to multi-branch encoders, with attention, gating, and feature fusion as the mechanisms for combining heterogeneous representations such as raw signals, wavelet sub-bands, and handcrafted lesion descriptors.",
+    papers: [pub.sleepEffFormer, pub.waveFoG, pub.drLiteNet],
   },
   {
     icon: Cpu,
     title: "Efficient & Edge AI",
-    desc: "Building models under hard parameter, latency, and FLOP budgets so they run on CPUs, edge devices, and consumer hardware  using structural reparameterization, compact backbones, and architecture-level compression rather than post-hoc pruning alone.",
-    papers: [
-      { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
-      { name: "AquaProbe", link: "https://arxiv.org/abs/2610.40900" },
-    ],
+    desc: "Building models under hard parameter, latency, and FLOP budgets so they run on CPUs, edge devices, and consumer hardware: compact CNN-Transformer hybrids, lightweight backbones, and compact image-only students that keep accuracy without the cost of a large model at inference.",
+    papers: [pub.sleepEffFormer, pub.drLiteNet, pub.apedCxr],
   },
   {
     icon: Eye,
-    title: "Computer Vision",
-    desc: "Classification, segmentation, and dense prediction  including boundary-aware segmentation, multi-scale context aggregation, selective skip fusion, and ensemble strategies that adapt to the input rather than averaging over it.",
-    papers: [
-      { name: "APED-CXR", link: "https://arxiv.org/abs/2610.29740" },
-      { name: "DR-LiteNet", link: "/papers/DR-LiteNet.pdf" },
-    ],
+    title: "Computer Vision & Medical Imaging",
+    desc: "Classification, localization, and segmentation on images: diabetic retinopathy grading, weakly supervised disease grounding on chest X-rays with few box labels, and semantic segmentation under underwater degradation.",
+    papers: [pub.apedCxr, pub.drLiteNet, pub.aquaProbe],
   },
   {
     icon: Activity,
     title: "Time-Series & Signal Intelligence",
-    desc: "Learning from sequential and sensor data  wavelet and spectral representations, temporal context modelling, and sequence-level post-processing  evaluated under subject-independent protocols that test genuine generalisation.",
-    papers: [
-      { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
-      { name: "WaveFoG", link: "/papers/WaveFoG.pdf" },
-      { name: "Band2Net", link: "https://arxiv.org/abs/2611.01548" },
-    ],
+    desc: "Learning from physiological and sensor signals, including single-channel EEG for sleep staging, wearable accelerometers for freezing-of-gait detection, and band-wise EEG connectivity graphs. We use wavelet and spectral representations, temporal context modelling, and sequence-level post-processing, evaluated under subject-independent protocols that test genuine generalisation.",
+    papers: [pub.sleepEffFormer, pub.waveFoG, pub.band2Net],
   },
   {
     icon: Lightbulb,
     title: "Explainable & Trustworthy AI",
-    desc: "Making predictions inspectable and defensible by the people who act on them, through gradient- and game-theoretic attribution, attention analysis, and calibrated, honestly-reported uncertainty.",
-    papers: [
-      { name: "DR-LiteNet", link: "/papers/DR-LiteNet.pdf" },
-      { name: "Anomaly-Aware ForensiBlock" },
-      { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
-    ],
+    desc: "Making predictions inspectable and defensible by the people who act on them, through gradient- and game-theoretic attribution and attention analysis, and testing whether built-in safety checks, such as agreement between an agent's tools and its reasoning, actually catch the errors they are meant to catch.",
+    papers: [pub.drLiteNet, pub.forensiBlock, pub.coupled],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Privacy-Preserving & Secure Data Systems",
+    desc: "Protecting sensitive data while keeping it useful: anonymizing chest radiographs so patients cannot be re-identified, measured against attackers adapted to the anonymization, and behavioral anomaly detection with tamper-evident logging, access control, and verifiable auditing for digital evidence.",
+    papers: [pub.lapis, pub.forensiBlock],
   },
   {
     icon: Scale,
     title: "Imbalanced & Data-Efficient Learning",
-    desc: "Handling skewed, long-tailed, and label-scarce data as a first-class problem  synthetic minority generation in feature space, cost-sensitive objectives, and evaluation metrics that do not flatter a majority-class predictor.",
-    papers: [
-      { name: "DR-LiteNet", link: "/papers/DR-LiteNet.pdf" },
-      { name: "WaveFoG", link: "/papers/WaveFoG.pdf" },
-      { name: "Anomaly-Aware ForensiBlock" },
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    title: "Secure & Intelligent Data Systems",
-    desc: "Anomaly detection, behavioral monitoring, and privacy-aware infrastructure for sensitive data  combining machine learning with tamper-evident logging, access control, and verifiable auditing.",
-    papers: [
-      { name: "Anomaly-Aware ForensiBlock" },
-      { name: "LAPIS", link: "https://arxiv.org/abs/2610.40722" },
-    ],
+    desc: "Handling skewed, long-tailed, and label-scarce data as a first-class problem: synthetic minority generation in feature space, cost-sensitive objectives, learning to localize from few box annotations, and evaluation metrics that do not flatter a majority-class predictor.",
+    papers: [pub.drLiteNet, pub.waveFoG, pub.apedCxr, pub.forensiBlock],
   },
   {
     icon: FlaskConical,
     title: "Rigorous Evaluation & Reproducibility",
-    desc: "Treating experimental design as part of the contribution: subject-disjoint and grouped cross-validation, external held-out datasets, non-parametric significance testing with effect sizes, and baselines that share identical folds and preprocessing.",
-    papers: [
-      { name: "AquaProbe", link: "https://arxiv.org/abs/2610.40900" },
-      { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
-      { name: "Band2Net", link: "https://arxiv.org/abs/2611.01548" },
-    ],
+    desc: "Treating experimental design as part of the contribution: subject- and patient-disjoint splits, external held-out test sets, confidence intervals and significance tests with multiple-comparison correction, and baselines that share identical folds and preprocessing.",
+    papers: [pub.sleepEffFormer, pub.band2Net, pub.coupled],
   },
 ];
 
