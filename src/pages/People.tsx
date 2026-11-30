@@ -94,9 +94,9 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "Co-authors",
+    title: "Co-authors & Mentors",
     icon: UserRound,
-    blurb: "Researchers at institutions in the United States, the United Arab Emirates, and France who have co-authored our work.",
+    blurb: "Researchers at institutions in the United States, the United Arab Emirates, and France who co-author and mentor our work.",
     columns: "sm:grid-cols-2",
     filterByCountry: true,
     members: [
@@ -158,20 +158,20 @@ const groups: Group[] = [
           website: "https://jfayyad.com",
         },
       },
-      {
-        name: "Md Mostafijur Rahman",
-        role: "Assistant Professor (Tenure-Track), Dept. of Electrical & Computer Engineering",
-        affiliation: "Texas Tech University, United States",
-        country: "United States",
-        image: "/Profile/MostafijurRahman.png",
-        links: {
-          email: "mostafijur.rahman@utexas.edu",
-          scholar: "https://scholar.google.com/citations?user=e0SzHPMAAAAJ",
-          linkedin: "https://www.linkedin.com/in/mostafij-rahman",
-          github: "https://github.com/mostafij-rahman",
-          website: "https://mostafij-rahman.github.io/",
-        },
-      },
+      // {
+      //   name: "Md Mostafijur Rahman",
+      //   role: "Assistant Professor (Tenure-Track), Dept. of Electrical & Computer Engineering",
+      //   affiliation: "Texas Tech University, United States",
+      //   country: "United States",
+      //   image: "/Profile/MostafijurRahman.png",
+      //   links: {
+      //     email: "mostafijur.rahman@utexas.edu",
+      //     scholar: "https://scholar.google.com/citations?user=e0SzHPMAAAAJ",
+      //     linkedin: "https://www.linkedin.com/in/mostafij-rahman",
+      //     github: "https://github.com/mostafij-rahman",
+      //     website: "https://mostafij-rahman.github.io/",
+      //   },
+      // },
       {
         name: "Xiaomin Lin",
         role: "Assistant Professor",
