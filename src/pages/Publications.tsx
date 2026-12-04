@@ -30,9 +30,15 @@ type Paper = {
   quartile?: "Q1" | "Q2" | "Q3" | "Q4";
   /** Journal Impact Factor, e.g. "7.7". */
   impactFactor?: string;
+  /** The [Paper] link goes to arXiv; this PDF is used only for papers with no arXiv version. */
   pdf?: string;
   arxiv?: string;
   code?: string;
+  /** The paper's project page, e.g. https://nishi-kanta-paul.github.io/papers/<name>/. */
+  projectPage?: string;
+  poster?: string;
+  slides?: string;
+  video?: string;
   /** Architecture figure, for papers whose figures are public. */
   figure?: Figure;
 };
@@ -48,6 +54,8 @@ const LAB_EMAIL = "nimisheslab72@gmail.com";
 
 const WACV_2027 = "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2027";
 const ISBI_2027 = "IEEE International Symposium on Biomedical Imaging (ISBI) 2027";
+
+const COUPLED_PAGE = "https://nishi-kanta-paul.github.io/papers/coupled-or-independent/";
 
 const sections: Section[] = [
   {
@@ -76,6 +84,10 @@ const sections: Section[] = [
         authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
         venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
         arxiv: "https://arxiv.org/abs/2610.40913",
+        code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
+        projectPage: COUPLED_PAGE,
+        poster: `${COUPLED_PAGE}static/pdf/poster.pdf`,
+        slides: `${COUPLED_PAGE}static/pdf/slides.pdf`,
         figure: {
           file: "coupled",
           name: "Coupled or Independent?",
@@ -232,19 +244,19 @@ const metricBadge =
 
 const PaperLinks = ({ paper }: { paper: Paper }) => {
   const link = "text-primary hover:underline";
+  const paperUrl = paper.arxiv ?? paper.pdf;
+  // Shown in this order; a link is left out until the paper has it.
+  const links: [label: string, href: string | undefined][] = [
+    ["Paper", paperUrl],
+    ["Code", paper.code],
+    ["Project Page", paper.projectPage],
+    ["Poster", paper.poster],
+    ["Slides", paper.slides],
+    ["Video", paper.video],
+  ];
   return (
     <p className="text-sm mt-2 flex flex-wrap gap-x-3 gap-y-1">
-      {paper.pdf && (
-        <span>
-          [<a href={paper.pdf} target="_blank" rel="noreferrer" className={link}>Paper</a>]
-        </span>
-      )}
-      {paper.arxiv && (
-        <span>
-          [<a href={paper.arxiv} target="_blank" rel="noreferrer" className={link}>arXiv</a>]
-        </span>
-      )}
-      {!paper.pdf && !paper.arxiv && (
+      {!paperUrl && (
         <span>
           [
           <a
@@ -256,10 +268,13 @@ const PaperLinks = ({ paper }: { paper: Paper }) => {
           ]
         </span>
       )}
-      {paper.code && (
-        <span>
-          [<a href={paper.code} target="_blank" rel="noreferrer" className={link}>Code</a>]
-        </span>
+      {links.map(
+        ([label, href]) =>
+          href && (
+            <span key={label}>
+              [<a href={href} target="_blank" rel="noreferrer" className={link}>{label}</a>]
+            </span>
+          ),
       )}
     </p>
   );
