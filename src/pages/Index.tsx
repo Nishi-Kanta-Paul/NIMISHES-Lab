@@ -50,9 +50,9 @@ const news = [
 ];
 
 const impact = [
-  { value: "9", label: "Manuscripts" },
+  { value: "14", label: "Manuscripts" },
   { value: "5", label: "Accepted papers" },
-  { value: "3", label: "Under review" },
+  { value: "8", label: "Under review" },
   { value: "1", label: "In preparation" },
 ];
 

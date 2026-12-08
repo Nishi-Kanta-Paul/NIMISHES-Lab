@@ -54,6 +54,9 @@ const LAB_EMAIL = "nimisheslab72@gmail.com";
 
 const WACV_2027 = "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2027";
 const ISBI_2027 = "IEEE International Symposium on Biomedical Imaging (ISBI) 2027";
+const IPMI_2027 = "Information Processing in Medical Imaging (IPMI) 2027";
+const MIDL_2027 = "Medical Imaging with Deep Learning (MIDL) 2027";
+const AAAI_2027 = "AAAI Conference on Artificial Intelligence (AAAI) 2027";
 
 const COUPLED_PAGE = "https://nishi-kanta-paul.github.io/papers/coupled-or-independent/";
 
@@ -159,8 +162,42 @@ const sections: Section[] = [
   {
     status: "Under Review",
     icon: Clock,
-    blurb: "Submitted to IEEE ISBI 2027.",
+    blurb: "Submitted to IPMI 2027, MIDL 2027, IEEE ISBI 2027, and two AAAI 2027 workshops.",
     papers: [
+      {
+        tag: "IPMI 2027",
+        title:
+          "Preserving Decisions, Not Gradients: Boundary-Margin Functional Memory for Replay-Free Continual Medical Image Segmentation",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Ciro Russo, Claudio Marrocco",
+        venue: IPMI_2027,
+      },
+      {
+        tag: "MIDL 2027",
+        title: "CoMAF-Polyp: Calibrated Pseudo-Label Fusion for Semi-Supervised Polyp Segmentation",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Essam A. Rashed",
+        venue: MIDL_2027,
+      },
+      {
+        tag: "MIDL 2027",
+        title:
+          "Deciding Before Refining: When Does Predicting a Refiner's Benefit Pay Off in Medical Image Segmentation?",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Henning Müller",
+        venue: MIDL_2027,
+      },
+      {
+        tag: "AAAI 2027 Workshop",
+        title:
+          "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
+        venue: `International Workshop on Health Intelligence (W3PHIAI), ${AAAI_2027}`,
+      },
+      {
+        tag: "AAAI 2027 Workshop",
+        title:
+          "When Less Is Safer: Low-Capacity Update Admission under Finite Replay Memory in Task-Free Image–Text Continual Learning",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Essam A. Rashed",
+        venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
+      },
       {
         tag: "ISBI 2027",
         title:
@@ -221,13 +258,6 @@ const sections: Section[] = [
         authors: "Asma Jodeiri Akbarfam, Nishi Kanta Paul, Shereen Ismail",
         venue: "Target venue: IEEE Access",
       },
-      // {
-        // tag: "MIDL 2027",
-        // title:
-          // "CoMAF-Polyp: Calibrated Reliability-Aware Fusion of Specialist and Foundation Pseudo-Labels for Semi-Supervised Polyp Segmentation",
-        // authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Camila González",
-        // venue: "Target venue: Medical Imaging with Deep Learning (MIDL) 2027",
-      // },
     ],
   },
 ];
@@ -437,7 +467,8 @@ const Publications = () => {
                               IF {p.impactFactor}
                             </span>
                           )}
-                          {p.title}.
+                          {p.title}
+                          {/[?!.]$/.test(p.title) ? "" : "."}
                         </p>
                         <p className="text-sm text-muted-foreground mt-1.5">{p.authors}.</p>
                         <p className="text-sm italic text-muted-foreground mt-1">{p.venue}</p>
