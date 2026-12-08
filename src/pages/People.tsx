@@ -96,7 +96,8 @@ const groups: Group[] = [
   {
     title: "Co-authors & Mentors",
     icon: UserRound,
-    blurb: "Researchers at institutions in the United States, the United Arab Emirates, and France who co-author and mentor our work.",
+    blurb:
+      "Researchers at institutions in the United States, Canada, Europe, the United Arab Emirates, and Japan who co-author and mentor our work.",
     columns: "sm:grid-cols-2",
     filterByCountry: true,
     members: [
@@ -214,6 +215,63 @@ const groups: Group[] = [
           scholar: "https://scholar.google.com/citations?user=RuWlFUsAAAAJ&hl=en",
           linkedin: "https://www.linkedin.com/in/d%C3%A9sir%C3%A9-sidibe-0860024/",
           website: "https://sites.google.com/view/dsidibe/",
+        },
+      },
+      {
+        name: "Essam A. Rashed",
+        role: "Professor, Graduate School of Information Science",
+        affiliation: "University of Hyogo, Japan",
+        country: "Japan",
+        image: "/Profile/EssamRashed.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=ihTTcfkAAAAJ&hl=en",
+          linkedin: "https://www.linkedin.com/in/rashed",
+          website: "https://rashedlab.github.io/",
+        },
+      },
+      {
+        name: "Guanghui Wang",
+        role: "Professor, Dept. of Computer Science",
+        affiliation: "Toronto Metropolitan University, Canada",
+        country: "Canada",
+        image: "/Profile/GuanghuiWang.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=I_5aoAwAAAAJ&hl=en",
+          website: "https://www.cs.torontomu.ca/~wangcs/",
+        },
+      },
+      {
+        name: "Henning Müller",
+        role: "Professor, Computer Science & Radiology",
+        affiliation: "HES-SO Valais-Wallis & University of Geneva, Switzerland",
+        country: "Switzerland",
+        image: "/Profile/HenningMuller.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=UEZ9RlUAAAAJ&hl=en",
+          website: "https://www.hevs.ch/en/collaborateurs/muller-1609",
+        },
+      },
+      {
+        name: "Claudio Marrocco",
+        role: "Associate Professor, AIDA Lab",
+        affiliation: "University of Cassino and Southern Lazio, Italy",
+        country: "Italy",
+        image: "/Profile/ClaudioMarrocco.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=ed4B7I4AAAAJ&hl=en",
+          website: "https://www.unicas.it/aidalab/people/",
+        },
+      },
+      {
+        name: "Ciro Russo",
+        role: "Postdoctoral Researcher, AIDA Lab",
+        affiliation: "University of Cassino and Southern Lazio, Italy",
+        country: "Italy",
+        image: "/Profile/CiroRusso.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=8Cs4LRYAAAAJ&hl=en",
+          linkedin: "https://www.linkedin.com/in/ciro-russo-b14056100/",
+          github: "https://github.com/cirorusso2910",
         },
       },
     ],

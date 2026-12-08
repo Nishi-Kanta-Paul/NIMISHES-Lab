@@ -89,7 +89,7 @@ const Index = () => (
             className="flex w-fit items-start gap-2 text-sm md:text-base text-foreground/80 hover:text-primary transition-colors mb-8 max-w-2xl"
           >
             <Globe size={18} className="text-primary mt-0.5 shrink-0" />
-            <span>Working with researchers at institutions in the USA, UAE, and France.</span>
+            <span>Working with researchers at institutions in the USA, Canada, Europe, the UAE, and Japan.</span>
           </Link>
           <div className="flex flex-wrap gap-4">
             <Link
