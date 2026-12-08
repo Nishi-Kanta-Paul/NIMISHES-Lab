@@ -58,7 +58,9 @@ const IPMI_2027 = "Information Processing in Medical Imaging (IPMI) 2027";
 const MIDL_2027 = "Medical Imaging with Deep Learning (MIDL) 2027";
 const AAAI_2027 = "AAAI Conference on Artificial Intelligence (AAAI) 2027";
 
-const COUPLED_PAGE = "https://nishi-kanta-paul.github.io/papers/coupled-or-independent/";
+const PROJECT_PAGES = "https://nishi-kanta-paul.github.io/papers";
+const AQUAPROBE_PAGE = `${PROJECT_PAGES}/aquaprobe/`;
+const COUPLED_PAGE = `${PROJECT_PAGES}/coupled-or-independent/`;
 
 const sections: Section[] = [
   {
@@ -72,6 +74,10 @@ const sections: Section[] = [
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Trung Dong, Xiaomin Lin",
         venue: `5th Workshop on Maritime Computer Vision (MaCVi), ${WACV_2027}`,
         arxiv: "https://arxiv.org/abs/2610.40900",
+        code: "https://github.com/Shihabul-Shuvo/Aquaprobe",
+        projectPage: AQUAPROBE_PAGE,
+        poster: `${AQUAPROBE_PAGE}static/pdf/aquaprobe_poster.pdf`,
+        slides: `${AQUAPROBE_PAGE}static/pdf/aquaprobe_slides.pdf`,
         figure: {
           file: "aquaprobe",
           name: "AquaProbe",
@@ -89,8 +95,8 @@ const sections: Section[] = [
         arxiv: "https://arxiv.org/abs/2610.40913",
         code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
         projectPage: COUPLED_PAGE,
-        poster: `${COUPLED_PAGE}static/pdf/poster.pdf`,
-        slides: `${COUPLED_PAGE}static/pdf/slides.pdf`,
+        poster: `${COUPLED_PAGE}static/pdf/coupled_or_independent_poster.pdf`,
+        slides: `${COUPLED_PAGE}static/pdf/coupled_or_independent_slides.pdf`,
         figure: {
           file: "coupled",
           name: "Coupled or Independent?",
