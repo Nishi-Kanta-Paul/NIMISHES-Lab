@@ -101,6 +101,52 @@ const groups: Group[] = [
     columns: "sm:grid-cols-2",
     filterByCountry: true,
     members: [
+      {
+        name: "Claudio Marrocco",
+        role: "Associate Professor, AIDA Lab",
+        affiliation: "University of Cassino and Southern Lazio, Italy",
+        country: "Italy",
+        image: "/Profile/ClaudioMarrocco.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=ed4B7I4AAAAJ&hl=en",
+          website: "https://www.unicas.it/aidalab/people/",
+        },
+      },
+      {
+        name: "Désiré Sidibé",
+        role: "Professor, IBISC Laboratory",
+        affiliation: "Université d'Évry – Paris-Saclay, France",
+        country: "France",
+        image: "/Profile/DesireSidibe.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=RuWlFUsAAAAJ&hl=en",
+          linkedin: "https://www.linkedin.com/in/d%C3%A9sir%C3%A9-sidibe-0860024/",
+          website: "https://sites.google.com/view/dsidibe/",
+        },
+      },
+      {
+        name: "Henning Müller",
+        role: "Professor, Computer Science & Radiology",
+        affiliation: "HES-SO Valais-Wallis & University of Geneva, Switzerland",
+        country: "Switzerland",
+        image: "/Profile/HenningMuller.png",
+        links: {
+          scholar: "https://scholar.google.com/citations?user=UEZ9RlUAAAAJ&hl=en",
+          website: "https://www.hevs.ch/en/collaborateurs/muller-1609",
+        },
+      },
+      {
+        name: "Dwarikanath Mahapatra",
+        role: "Assistant Professor, Dept. of Computer Science",
+        affiliation: "Khalifa University, Abu Dhabi, United Arab Emirates",
+        country: "United Arab Emirates",
+        image: "/Profile/DwarikanathMahapatra.png",
+        links: {
+          email: "dwarikanath.mahapatra@ku.ac.ae",
+          scholar: "https://scholar.google.com/citations?user=j5K7HPoAAAAJ&hl=en",
+          website: "https://www.ku.ac.ae/college-people/dwarikanath-mahapatra/",
+        },
+      },
       // {
         // name: "Camila Gonz\u00e1lez",
         // role: "Assistant Professor (Tenure-Track) & PI, RIIC Lab",
@@ -159,20 +205,20 @@ const groups: Group[] = [
           website: "https://jfayyad.com",
         },
       },
-      // {
-      //   name: "Md Mostafijur Rahman",
-      //   role: "Assistant Professor (Tenure-Track), Dept. of Electrical & Computer Engineering",
-      //   affiliation: "Texas Tech University, United States",
-      //   country: "United States",
-      //   image: "/Profile/MostafijurRahman.png",
-      //   links: {
-      //     email: "mostafijur.rahman@utexas.edu",
-      //     scholar: "https://scholar.google.com/citations?user=e0SzHPMAAAAJ",
-      //     linkedin: "https://www.linkedin.com/in/mostafij-rahman",
-      //     github: "https://github.com/mostafij-rahman",
-      //     website: "https://mostafij-rahman.github.io/",
-      //   },
-      // },
+      {
+        name: "Md Mostafijur Rahman",
+        role: "Assistant Professor (Tenure-Track), Dept. of Electrical & Computer Engineering",
+        affiliation: "Texas Tech University, United States",
+        country: "United States",
+        image: "/Profile/MostafijurRahman.png",
+        links: {
+          email: "mostafijur.rahman@utexas.edu",
+          scholar: "https://scholar.google.com/citations?user=e0SzHPMAAAAJ",
+          linkedin: "https://www.linkedin.com/in/mostafij-rahman",
+          github: "https://github.com/mostafij-rahman",
+          website: "https://mostafij-rahman.github.io/",
+        },
+      },
       {
         name: "Xiaomin Lin",
         role: "Assistant Professor",
@@ -191,30 +237,6 @@ const groups: Group[] = [
         image: "/Profile/TrungTienDong.png",
         links: {
           scholar: "https://scholar.google.com/citations?user=G8nWNPsAAAAJ&hl=en",
-        },
-      },
-      {
-        name: "Dwarikanath Mahapatra",
-        role: "Assistant Professor, Dept. of Computer Science",
-        affiliation: "Khalifa University, Abu Dhabi, United Arab Emirates",
-        country: "United Arab Emirates",
-        image: "/Profile/DwarikanathMahapatra.png",
-        links: {
-          email: "dwarikanath.mahapatra@ku.ac.ae",
-          scholar: "https://scholar.google.com/citations?user=j5K7HPoAAAAJ&hl=en",
-          website: "https://www.ku.ac.ae/college-people/dwarikanath-mahapatra/",
-        },
-      },
-      {
-        name: "Désiré Sidibé",
-        role: "Professor, IBISC Laboratory",
-        affiliation: "Université d'Évry – Paris-Saclay, France",
-        country: "France",
-        image: "/Profile/DesireSidibe.png",
-        links: {
-          scholar: "https://scholar.google.com/citations?user=RuWlFUsAAAAJ&hl=en",
-          linkedin: "https://www.linkedin.com/in/d%C3%A9sir%C3%A9-sidibe-0860024/",
-          website: "https://sites.google.com/view/dsidibe/",
         },
       },
       {
@@ -238,28 +260,6 @@ const groups: Group[] = [
         links: {
           scholar: "https://scholar.google.com/citations?user=I_5aoAwAAAAJ&hl=en",
           website: "https://www.cs.torontomu.ca/~wangcs/",
-        },
-      },
-      {
-        name: "Henning Müller",
-        role: "Professor, Computer Science & Radiology",
-        affiliation: "HES-SO Valais-Wallis & University of Geneva, Switzerland",
-        country: "Switzerland",
-        image: "/Profile/HenningMuller.png",
-        links: {
-          scholar: "https://scholar.google.com/citations?user=UEZ9RlUAAAAJ&hl=en",
-          website: "https://www.hevs.ch/en/collaborateurs/muller-1609",
-        },
-      },
-      {
-        name: "Claudio Marrocco",
-        role: "Associate Professor, AIDA Lab",
-        affiliation: "University of Cassino and Southern Lazio, Italy",
-        country: "Italy",
-        image: "/Profile/ClaudioMarrocco.png",
-        links: {
-          scholar: "https://scholar.google.com/citations?user=ed4B7I4AAAAJ&hl=en",
-          website: "https://www.unicas.it/aidalab/people/",
         },
       },
       {
