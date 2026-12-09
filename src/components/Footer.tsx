@@ -15,6 +15,7 @@ const Footer = () => (
           <p className="text-sm text-muted-foreground leading-relaxed">
             An independent AI and machine learning research lab building efficient, explainable models for high-stakes domains.
           </p>
+          <p className="text-sm italic text-foreground/80">&ldquo;Quick to see, slow to trust.&rdquo;</p>
         </div>
 
         <div>

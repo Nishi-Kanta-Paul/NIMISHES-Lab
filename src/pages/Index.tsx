@@ -78,9 +78,12 @@ const Index = () => (
           <p className="text-primary font-heading font-medium mb-4 tracking-wider text-sm uppercase">
             Independent AI &amp; Machine Learning Research Lab
           </p>
-          <h1 className="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          <h1 className="font-heading text-5xl md:text-7xl font-bold mb-3 leading-tight">
             NIMISHES <span className="gradient-text">Lab</span>
           </h1>
+          <p className="font-heading text-xl md:text-2xl italic text-foreground/80 mb-6">
+            &ldquo;Quick to see, slow to trust.&rdquo;
+          </p>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-5 max-w-2xl">
             We build efficient, explainable deep learning systems and agentic AI for medicine and other high-stakes decisions: models small enough to deploy, transparent enough to trust, and evaluated honestly enough to believe.
           </p>

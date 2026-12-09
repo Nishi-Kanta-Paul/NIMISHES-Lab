@@ -1,9 +1,14 @@
 import { motion } from "framer-motion";
-import { Target, Eye, BookOpen, Sparkles } from "lucide-react";
+import { Target, Eye, BookOpen, Sparkles, Quote } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 
 const sections = [
+  {
+    icon: Quote,
+    title: "Our Motto: Quick to see, slow to trust",
+    text: "We want our models to be fast and light enough to run where computing resources are limited. But a good result is only a starting point for us, and we trust it after we have checked it carefully on new data and under honest evaluation.",
+  },
   {
     icon: Eye,
     title: "Vision",
