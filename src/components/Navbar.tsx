@@ -7,8 +7,8 @@ import ThemeToggle from "./ThemeToggle";
 import LogoMark from "./LogoMark";
 import LogoWordmark from "./LogoWordmark";
 
-/** The logo links home, so "Home" only appears in the mobile menu. */
 const navLinks = [
+  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/research", label: "Research" },
   { to: "/publications", label: "Publications" },
@@ -17,7 +17,7 @@ const navLinks = [
   { to: "/join", label: "Join Us" },
 ];
 
-const mobileLinks = [{ to: "/", label: "Home" }, ...navLinks, { to: "/contact", label: "Contact" }];
+const mobileLinks = [...navLinks, { to: "/contact", label: "Contact" }];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
