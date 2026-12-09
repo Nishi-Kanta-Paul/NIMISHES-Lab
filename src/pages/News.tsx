@@ -1,31 +1,15 @@
-import { motion } from "framer-motion";
-import { CheckCircle2, Clock, PenLine, Rocket, type LucideIcon } from "lucide-react";
 import Layout from "@/components/Layout";
-import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
+import { PageHeader } from "@/components/editorial";
+import { cn } from "@/lib/utils";
 
 type NewsKind = "Acceptance" | "Submission" | "In Preparation" | "Milestone";
 
-const kindStyles: Record<NewsKind, { icon: LucideIcon; badge: string; icon_color: string }> = {
-  Acceptance: {
-    icon: CheckCircle2,
-    badge: "bg-emerald-500/10 text-emerald-700 border-emerald-600/30 dark:text-emerald-400 dark:border-emerald-500/20",
-    icon_color: "text-emerald-700 dark:text-emerald-400",
-  },
-  Submission: {
-    icon: Clock,
-    badge: "bg-primary/10 text-primary border-primary/20",
-    icon_color: "text-primary",
-  },
-  "In Preparation": {
-    icon: PenLine,
-    badge: "bg-amber-500/10 text-amber-700 border-amber-600/30 dark:text-yellow-400 dark:border-yellow-500/20",
-    icon_color: "text-amber-700 dark:text-yellow-400",
-  },
-  Milestone: {
-    icon: Rocket,
-    badge: "bg-violet-500/10 text-violet-700 border-violet-600/30 dark:text-violet-300 dark:border-violet-400/25",
-    icon_color: "text-violet-700 dark:text-violet-300",
-  },
+const kindColor: Record<NewsKind, string> = {
+  Acceptance: "text-emerald-700 dark:text-emerald-400",
+  Submission: "text-primary",
+  "In Preparation": "text-amber-700 dark:text-amber-400",
+  Milestone: "text-violet-700 dark:text-violet-300",
 };
 
 const updates: { date: string; kind: NewsKind; title: string; desc: string }[] = [
@@ -49,38 +33,53 @@ const updates: { date: string; kind: NewsKind; title: string; desc: string }[] =
   },
 ];
 
+// Newest first; "November 2026" splits into month and year.
+const byYear = updates.reduce<{ year: string; items: (typeof updates)[number][] }[]>((groups, u) => {
+  const year = u.date.split(" ").pop() ?? "";
+  const last = groups[groups.length - 1];
+  if (last?.year === year) last.items.push(u);
+  else groups.push({ year, items: [u] });
+  return groups;
+}, []);
+
 const News = () => (
   <Layout>
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <SectionHeading title="News & Updates" subtitle="Latest developments from NIMISHES Lab" />
-        <div className="max-w-3xl mx-auto space-y-4">
-          {updates.map((u, i) => {
-            const style = kindStyles[u.kind];
-            return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="flex gap-4 p-5 rounded-xl bg-card border border-border card-interactive"
-            >
-              <style.icon className={`h-5 w-5 mt-0.5 shrink-0 ${style.icon_color}`} />
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded border ${style.badge}`}>{u.kind}</span>
-                  <span className="text-sm text-muted-foreground">{u.date}</span>
-                </div>
-                <h3 className="font-heading font-semibold text-base mt-1.5">{u.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{u.desc}</p>
-              </div>
-            </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <PageHeader
+      label="News"
+      title={
+        <>
+          News <em className="font-light italic">&amp; updates</em>
+        </>
+      }
+      intro="Latest developments from NIMISHES Lab."
+    />
+
+    <div className="shell mt-14 space-y-14 lg:mt-20 lg:space-y-16">
+      {byYear.map(({ year, items }) => (
+        <section key={year} aria-labelledby={`news-${year}`} className="grid gap-x-8 border-t border-foreground lg:grid-cols-12">
+          <h2
+            id={`news-${year}`}
+            className="pt-5 font-display text-[2rem] font-normal leading-none tracking-[-0.015em] lining-nums lg:col-span-3 lg:pt-6"
+          >
+            {year}
+          </h2>
+          <ol className="divide-y lg:col-span-9">
+            {items.map((u) => (
+              <Reveal as="li" key={u.title} className="py-6 lg:py-7">
+                <p className="flex gap-4">
+                  <span className="eyebrow text-foreground">{u.date.split(" ")[0]}</span>
+                  <span className={cn("eyebrow", kindColor[u.kind])}>{u.kind}</span>
+                </p>
+                <h3 className="mt-2.5 text-balance font-display text-xl font-normal leading-snug sm:text-[1.45rem] sm:leading-snug">
+                  {u.title}
+                </h3>
+                <p className="mt-2 max-w-3xl text-pretty text-[15px] leading-relaxed text-muted-foreground">{u.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
   </Layout>
 );
 

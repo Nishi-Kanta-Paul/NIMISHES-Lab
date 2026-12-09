@@ -1,19 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  Mail,
-  Linkedin,
-  Github,
-  Globe,
-  Facebook,
-  GraduationCap,
-  Handshake,
-  UserRound,
-  type LucideIcon,
-} from "lucide-react";
 import Layout from "@/components/Layout";
-import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
+import { FilterTabs, PageHeader, SectionHead, SectionIndex, TextLink } from "@/components/editorial";
 
 type Links = {
   email?: string;
@@ -53,9 +41,7 @@ const founder: Member = {
 
 type Group = {
   title: string;
-  icon: LucideIcon;
   blurb: string;
-  columns: string;
   /** Show country filter buttons above this group's cards. */
   filterByCountry?: boolean;
   members: Member[];
@@ -64,9 +50,7 @@ type Group = {
 const groups: Group[] = [
   {
     title: "Lead Researchers",
-    icon: Handshake,
     blurb: "Driving individual research tracks and first-authoring lab publications.",
-    columns: "sm:grid-cols-2",
     members: [
       {
         name: "Md Shihabul Islam Shovo",
@@ -95,10 +79,8 @@ const groups: Group[] = [
   },
   {
     title: "Co-authors & Mentors",
-    icon: UserRound,
     blurb:
       "Researchers at institutions in the United States, Canada, Europe, the United Arab Emirates, and Japan who co-author and mentor our work.",
-    columns: "sm:grid-cols-2",
     filterByCountry: true,
     members: [
       {
@@ -286,103 +268,71 @@ const getInitials = (name: string) =>
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 
-const linkConfig: { key: keyof Links; icon: LucideIcon; label: string; href: (v: string) => string }[] = [
-  { key: "email", icon: Mail, label: "Email", href: (v) => `mailto:${v}` },
-  { key: "linkedin", icon: Linkedin, label: "LinkedIn", href: (v) => v },
-  { key: "scholar", icon: GraduationCap, label: "Google Scholar", href: (v) => v },
-  { key: "github", icon: Github, label: "GitHub", href: (v) => v },
-  { key: "website", icon: Globe, label: "Website", href: (v) => v },
-  { key: "facebook", icon: Facebook, label: "Facebook", href: (v) => v },
+const linkConfig: { key: keyof Links; label: string; full: string; href: (v: string) => string }[] = [
+  { key: "email", label: "Email", full: "Email", href: (v) => `mailto:${v}` },
+  { key: "scholar", label: "Scholar", full: "Google Scholar", href: (v) => v },
+  { key: "linkedin", label: "LinkedIn", full: "LinkedIn", href: (v) => v },
+  { key: "github", label: "GitHub", full: "GitHub", href: (v) => v },
+  { key: "website", label: "Website", full: "Website", href: (v) => v },
+  { key: "facebook", label: "Facebook", full: "Facebook", href: (v) => v },
 ];
 
-const ProfileLinks = ({ links, name }: { links?: Links; name: string }) => {
+const ProfileLinks = ({ links, name, className }: { links?: Links; name: string; className?: string }) => {
   if (!links) return null;
   const available = linkConfig.filter((c) => links[c.key]);
   if (!available.length) return null;
 
   return (
-    <div className="flex flex-wrap gap-2 mt-3">
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 ${className ?? ""}`}>
       {available.map((c) => (
-        <a
-          key={c.key}
-          href={c.href(links[c.key] as string)}
-          target={c.key === "email" ? undefined : "_blank"}
-          rel="noreferrer"
-          title={`${name} on ${c.label}`}
-          aria-label={`${name} on ${c.label}`}
-          className="w-8 h-8 rounded-lg border border-border bg-background/60 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
-        >
-          <c.icon size={15} />
-        </a>
+        <li key={c.key}>
+          <a
+            href={c.href(links[c.key] as string)}
+            target={c.key === "email" ? undefined : "_blank"}
+            rel="noreferrer"
+            title={`${name} on ${c.full}`}
+            aria-label={`${name} on ${c.full}`}
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-primary hover:underline hover:underline-offset-4"
+          >
+            {c.label}
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
 
-const Avatar = ({ member, size = "md" }: { member: Member; size?: "md" | "lg" }) => {
-  const dim = size === "lg" ? "w-28 h-28 text-2xl" : "w-14 h-14 text-sm";
-  return member.image ? (
+const Avatar = ({ member, className }: { member: Member; className: string }) =>
+  member.image ? (
     <img
       src={member.image}
       alt={member.name}
-      className={`${dim} rounded-full object-cover border-2 border-primary/20 shrink-0`}
+      className={`${className} shrink-0 rounded-md bg-muted object-cover`}
       loading="lazy"
     />
   ) : (
     <div
-      className={`${dim} rounded-full shrink-0 bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/20 text-primary flex items-center justify-center font-heading font-semibold`}
+      className={`${className} flex shrink-0 items-center justify-center rounded-md bg-secondary font-display text-lg text-muted-foreground`}
     >
       {getInitials(member.name)}
     </div>
   );
-};
 
 const ALL = "All";
 
 const membersFor = (group: Group, country: string) =>
   group.filterByCountry && country !== ALL ? group.members.filter((m) => m.country === country) : group.members;
 
-/** "All" plus one button per country, most co-authors first. */
-const CountryFilter = ({
-  group,
-  active,
-  onChange,
-}: {
-  group: Group;
-  active: string;
-  onChange: (country: string) => void;
-}) => {
+/** "All" plus one option per country, most co-authors first. */
+const countryOptions = (group: Group) => {
   const counts = new Map<string, number>();
   for (const m of group.members) if (m.country) counts.set(m.country, (counts.get(m.country) ?? 0) + 1);
-  const options = [
-    { label: ALL, count: group.members.length },
+  return [
+    { value: ALL, count: group.members.length },
     ...[...counts]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([label, count]) => ({ label, count })),
+      .map(([value, count]) => ({ value, count })),
   ];
-
-  return (
-    <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={`Filter ${group.title.toLowerCase()} by country`}>
-      {options.map((o) => {
-        const on = active === o.label;
-        return (
-          <button
-            key={o.label}
-            type="button"
-            onClick={() => onChange(o.label)}
-            aria-pressed={on}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              on
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
-            }`}
-          >
-            {o.label} <span className={on ? "opacity-80" : "opacity-70"}>({o.count})</span>
-          </button>
-        );
-      })}
-    </div>
-  );
 };
 
 const People = () => {
@@ -390,96 +340,79 @@ const People = () => {
 
   return (
     <Layout>
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="People"
-            subtitle="A small, distributed team of researchers and collaborators building efficient, explainable AI"
-          />
+      <PageHeader
+        label="People"
+        title="People"
+        intro="A small, distributed team of researchers and collaborators building efficient, explainable AI."
+      />
 
-          {/* Founder */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="max-w-5xl mx-auto mb-16"
-          >
-            <div className="relative p-8 rounded-2xl bg-card border border-border overflow-hidden card-interactive">
-              <div
-                className="absolute inset-0 opacity-60 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(ellipse 50% 80% at 8% 0%, hsl(199 89% 48% / 0.10), transparent 70%)",
-                }}
-              />
-              <div className="relative flex flex-col sm:flex-row gap-7 items-start">
-                <Avatar member={founder} size="lg" />
-                <div className="flex-1">
-                  <h3 className="font-heading font-bold text-2xl">{founder.name}</h3>
-                  <p className="text-primary text-sm font-medium mt-1">{founder.role}</p>
-                  <p className="text-sm text-muted-foreground">{founder.affiliation}</p>
-                  {founder.location && <p className="text-sm text-muted-foreground mt-0.5">{founder.location}</p>}
-                  <ProfileLinks links={founder.links} name={founder.name} />
-                </div>
-              </div>
+      {/* Founder */}
+      <section className="shell mt-16 lg:mt-24">
+        <Reveal className="grid gap-x-8 gap-y-8 border-t border-foreground pt-6 lg:grid-cols-12">
+          <SectionIndex as="h2" index="01" label="Founder" className="lg:col-span-3 lg:pt-2" />
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-end lg:col-span-9">
+            <Avatar member={founder} className="aspect-[4/5] w-44 sm:w-52" />
+            <div className="pb-1">
+              <p className="eyebrow text-primary">{founder.role}</p>
+              <p className="mt-3 font-display text-4xl font-normal leading-tight tracking-[-0.02em] sm:text-5xl">
+                {founder.name}
+              </p>
+              <p className="mt-2 text-[15px] text-muted-foreground">{founder.affiliation}</p>
+              {founder.location && <p className="mt-0.5 text-[15px] text-muted-foreground">{founder.location}</p>}
+              <ProfileLinks links={founder.links} name={founder.name} className="mt-5" />
             </div>
-          </motion.div>
-
-          {/* Groups */}
-          <div className="max-w-5xl mx-auto space-y-14">
-            {groups.map((group) => (
-              <div key={group.title}>
-                <div className="flex items-center gap-2 mb-1">
-                  <group.icon className="h-5 w-5 text-primary" />
-                  <h3 className="font-heading font-semibold text-xl">{group.title}</h3>
-                  <span className="text-xs text-muted-foreground">({group.members.length})</span>
-                </div>
-                <p className={`text-sm text-muted-foreground ${group.filterByCountry ? "mb-4" : "mb-6"}`}>{group.blurb}</p>
-                {group.filterByCountry && <CountryFilter group={group} active={country} onChange={setCountry} />}
-
-                <div className={`grid grid-cols-1 ${group.columns} gap-5`}>
-                  {membersFor(group, country).map((member, i) => (
-                    <motion.div
-                      key={member.name}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: i * 0.06 }}
-                      className="p-5 rounded-xl bg-card border border-border card-interactive h-full"
-                    >
-                      <div className="flex items-start gap-4 h-full">
-                        <Avatar member={member} />
-                        <div className="min-w-0 flex-1 flex flex-col self-stretch">
-                          <p className="font-heading font-semibold leading-snug">{member.name}</p>
-                          {member.role && <p className="text-sm text-primary mt-0.5">{member.role}</p>}
-                          {member.affiliation && (
-                            <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">{member.affiliation}</p>
-                          )}
-                          {member.location && (
-                            <p className="text-sm text-muted-foreground mt-0.5">{member.location}</p>
-                          )}
-                          {member.bio && (
-                            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{member.bio}</p>
-                          )}
-                          <div className="mt-auto">
-                            <ProfileLinks links={member.links} name={member.name} />
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            ))}
           </div>
+        </Reveal>
+      </section>
 
-          <p className="max-w-5xl mx-auto text-sm text-muted-foreground mt-14 text-center">
-            Interested in joining or collaborating? See{" "}
-            <Link to="/join" className="text-primary hover:underline">
-              Join Us
-            </Link>
-            .
+      {/* Groups */}
+      {groups.map((group, gi) => {
+        const members = membersFor(group, country);
+        return (
+          <section key={group.title} className="shell mt-24 lg:mt-32">
+            <SectionHead
+              index={String(gi + 2).padStart(2, "0")}
+              label={`${group.members.length} people`}
+              title={group.title}
+              intro={group.blurb}
+            />
+            {group.filterByCountry && (
+              <FilterTabs
+                label={`Filter ${group.title.toLowerCase()} by country`}
+                options={countryOptions(group)}
+                active={country}
+                onChange={setCountry}
+                className="mt-10"
+              />
+            )}
+            <ul className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+              {members.map((member, i) => (
+                <Reveal as="li" key={member.name} delay={(i % 3) * 0.05} className="border-t pt-5">
+                  <div className="flex gap-4">
+                    <Avatar member={member} className="h-16 w-16" />
+                    <div className="min-w-0">
+                      <p className="font-display text-xl leading-snug">{member.name}</p>
+                      {member.role && <p className="mt-1 text-sm leading-snug text-foreground/80">{member.role}</p>}
+                    </div>
+                  </div>
+                  {member.affiliation && (
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.affiliation}</p>
+                  )}
+                  {member.location && <p className="mt-0.5 text-sm text-muted-foreground">{member.location}</p>}
+                  {member.bio && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>}
+                  <ProfileLinks links={member.links} name={member.name} className="mt-3" />
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+
+      <section className="shell mt-20">
+        <div className="grid border-t pt-6 lg:grid-cols-12 lg:gap-x-8">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground lg:col-span-9 lg:col-start-4">
+            Interested in joining or collaborating?
+            <TextLink to="/join">Join us</TextLink>
           </p>
         </div>
       </section>

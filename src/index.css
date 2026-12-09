@@ -1,101 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Fonts (Newsreader, IBM Plex Sans, IBM Plex Mono) are loaded from index.html. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Light is the default theme. Every value below is contrast-checked against
-     --background / --card: body text >= 16:1, muted text >= 11.4:1, primary >= 4.9:1.
-     The dark palette lives in .dark and is toggled by adding that class to <html>. */
+  /* Light is the default theme: ink on warm paper, with the logo blue as the
+     only accent. Contrast on --background: body text ~16:1, muted text ~7.5:1,
+     primary ~5.6:1. The dark palette lives in .dark, toggled on <html>. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 32% 11%;
+    --background: 40 14% 98%;
+    --foreground: 216 42% 11%;
 
-    --card: 210 33% 98%;
-    --card-foreground: 222 32% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 42% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 32% 11%;
+    --popover-foreground: 216 42% 11%;
 
-    /* Darkened from the dark-mode blue (199 89% 48%), which is only 2.85:1 on white. */
-    --primary: 199 92% 34%;
+    /* The logo blue (#006CC8), a touch deeper so it passes as body-size text. */
+    --primary: 208 100% 37%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 214 32% 94%;
-    --secondary-foreground: 222 32% 11%;
+    --secondary: 40 12% 93%;
+    --secondary-foreground: 216 42% 11%;
 
-    --muted: 214 32% 95%;
-    --muted-foreground: 216 25% 22%;
+    --muted: 40 12% 94.5%;
+    --muted-foreground: 216 13% 33%;
 
-    --accent: 199 92% 34%;
+    --accent: 208 100% 37%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 88%;
-    --input: 214 25% 88%;
-    --ring: 199 92% 40%;
+    --border: 36 9% 85%;
+    --input: 36 9% 82%;
+    --ring: 208 100% 40%;
 
-    --radius: 0.5rem;
+    --radius: 0.375rem;
 
-    --sidebar-background: 210 33% 98%;
-    --sidebar-foreground: 222 32% 11%;
-    --sidebar-primary: 199 92% 34%;
+    --sidebar-background: 40 14% 98%;
+    --sidebar-foreground: 216 42% 11%;
+    --sidebar-primary: 208 100% 37%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 214 32% 94%;
-    --sidebar-accent-foreground: 222 32% 11%;
-    --sidebar-border: 214 25% 88%;
-    --sidebar-ring: 199 92% 40%;
+    --sidebar-accent: 40 12% 93%;
+    --sidebar-accent-foreground: 216 42% 11%;
+    --sidebar-border: 36 9% 85%;
+    --sidebar-ring: 208 100% 40%;
 
-    --glow: 199 92% 40%;
-    --gradient-accent: 190 85% 36%;
-    --card-hover-shadow: 0 12px 28px -14px hsl(216 40% 22% / 0.30), 0 3px 8px -4px hsl(216 30% 22% / 0.12);
+    /* Inverted band used for emphasis sections (ink in light mode). */
+    --band: 216 42% 11%;
+    --band-foreground: 40 20% 96%;
+    --band-muted: 216 14% 72%;
+    --band-border: 216 24% 22%;
+
+    --glow: 208 100% 40%;
+    --gradient-accent: 200 90% 33%;
+    --card-hover-shadow: 0 12px 28px -16px hsl(216 40% 20% / 0.28), 0 2px 6px -3px hsl(216 30% 20% / 0.1);
+    --plate-shadow: 0 1px 2px hsl(216 30% 20% / 0.05), 0 24px 48px -28px hsl(216 40% 20% / 0.28);
     --hero-mesh-strength: 0.5;
   }
 
   .dark {
-    --background: 220 25% 6%;
-    --foreground: 210 40% 92%;
+    --background: 218 28% 7%;
+    --foreground: 40 14% 91%;
 
-    --card: 220 22% 10%;
-    --card-foreground: 210 40% 92%;
+    --card: 218 24% 10%;
+    --card-foreground: 40 14% 91%;
 
-    --popover: 220 22% 10%;
-    --popover-foreground: 210 40% 92%;
+    --popover: 218 24% 10%;
+    --popover-foreground: 40 14% 91%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 220 25% 6%;
+    --primary: 208 88% 66%;
+    --primary-foreground: 218 28% 7%;
 
-    --secondary: 220 20% 16%;
-    --secondary-foreground: 210 40% 92%;
+    --secondary: 218 18% 15%;
+    --secondary-foreground: 40 14% 91%;
 
-    --muted: 220 18% 14%;
-    --muted-foreground: 214 22% 82%;
+    --muted: 218 18% 13%;
+    --muted-foreground: 40 6% 70%;
 
-    --accent: 199 89% 48%;
-    --accent-foreground: 220 25% 6%;
+    --accent: 208 88% 66%;
+    --accent-foreground: 218 28% 7%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 18% 18%;
-    --input: 220 18% 18%;
-    --ring: 199 89% 48%;
+    --border: 218 16% 19%;
+    --input: 218 16% 22%;
+    --ring: 208 88% 66%;
 
-    --sidebar-background: 220 22% 8%;
-    --sidebar-foreground: 210 40% 92%;
-    --sidebar-primary: 199 89% 48%;
-    --sidebar-primary-foreground: 220 25% 6%;
-    --sidebar-accent: 220 18% 14%;
-    --sidebar-accent-foreground: 210 40% 92%;
-    --sidebar-border: 220 18% 18%;
-    --sidebar-ring: 199 89% 48%;
+    --sidebar-background: 218 26% 8%;
+    --sidebar-foreground: 40 14% 91%;
+    --sidebar-primary: 208 88% 66%;
+    --sidebar-primary-foreground: 218 28% 7%;
+    --sidebar-accent: 218 18% 14%;
+    --sidebar-accent-foreground: 40 14% 91%;
+    --sidebar-border: 218 16% 19%;
+    --sidebar-ring: 208 88% 66%;
 
-    --glow: 199 89% 48%;
-    --gradient-accent: 186 95% 70%;
-    --card-hover-shadow: 0 12px 30px -14px hsl(var(--primary) / 0.35), 0 0 0 1px hsl(var(--primary) / 0.12);
+    --band: 220 30% 4.5%;
+    --band-foreground: 40 14% 91%;
+    --band-muted: 40 6% 66%;
+    --band-border: 218 16% 16%;
+
+    --glow: 208 88% 66%;
+    --gradient-accent: 196 80% 72%;
+    --card-hover-shadow: 0 12px 30px -14px hsl(0 0% 0% / 0.6), 0 0 0 1px hsl(var(--primary) / 0.14);
+    --plate-shadow: 0 1px 2px hsl(0 0% 0% / 0.3), 0 24px 48px -28px hsl(0 0% 0% / 0.45);
     --hero-mesh-strength: 1;
   }
 }
@@ -105,48 +118,59 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-}
-
-@layer utilities {
-  .glow-text {
-    text-shadow: 0 0 20px hsl(var(--glow) / 0.3);
-  }
-
-  .glow-border {
-    box-shadow: 0 0 15px -3px hsl(var(--glow) / 0.2);
-  }
-
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--gradient-accent)));
-  }
-
-  .section-fade {
-    @apply opacity-0 translate-y-4 transition-all duration-700 ease-out;
-  }
-
-  .section-fade.visible {
-    @apply opacity-100 translate-y-0;
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
   }
 }
 
 @layer components {
-  /* Shared card hover: a small lift, a brand-tinted shadow, and a warmer border.
+  /* Page frame: one measure for every section so edges line up down the page. */
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Small mono label: section numbers, venues, dates. */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase leading-5 tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* Solid ink button; turns brand blue on hover. */
+  .btn-ink {
+    @apply inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* White "paper" plate for research figures: figures are drawn on white, so
+     the plate stays white in both themes. */
+  .figure-plate {
+    @apply block rounded-md border border-border bg-white;
+    box-shadow: var(--plate-shadow);
+  }
+
+  /* Form controls: a quiet bordered field on the card surface; ink border on focus. */
+  .field {
+    @apply w-full rounded-md border border-input bg-card px-3.5 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/30;
+  }
+
+  .field-label {
+    @apply mb-2 block font-mono text-[11px] font-medium uppercase leading-5 tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* Shared card hover: a small lift, a soft shadow, and a warmer border.
      Only transform/box-shadow/border-color animate, so it stays cheap to paint. */
   .card-interactive {
     @apply transition-[transform,box-shadow,border-color] duration-200 ease-out;
@@ -171,5 +195,28 @@
     .card-interactive:hover {
       transform: none;
     }
+  }
+}
+
+@layer utilities {
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.3);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px -3px hsl(var(--glow) / 0.2);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--gradient-accent)));
+  }
+
+  .section-fade {
+    @apply opacity-0 translate-y-4 transition-all duration-700 ease-out;
+  }
+
+  .section-fade.visible {
+    @apply opacity-100 translate-y-0;
   }
 }

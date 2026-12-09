@@ -1,52 +1,83 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin } from "lucide-react";
 import LogoMark from "./LogoMark";
 import LogoWordmark from "./LogoWordmark";
 
+const LAB_EMAIL = "nimisheslab72@gmail.com";
+
+const columns = [
+  {
+    title: "Research",
+    links: [
+      { to: "/research", label: "Research areas" },
+      { to: "/publications", label: "Publications" },
+    ],
+  },
+  {
+    title: "Lab",
+    links: [
+      { to: "/about", label: "About" },
+      { to: "/people", label: "People" },
+      { to: "/news", label: "News" },
+      { to: "/join", label: "Join us" },
+    ],
+  },
+];
+
+const linkClass = "text-sm text-foreground/80 transition-colors hover:text-primary";
+
 const Footer = () => (
-  <footer className="border-t border-border bg-card/50 mt-20">
-    <div className="container mx-auto px-4 py-12">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-10 shrink-0" />
-            <LogoWordmark className="h-8 shrink-0" />
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            An independent AI and machine learning research lab building efficient, explainable models for high-stakes domains.
+  <footer className="mt-24 border-t border-foreground lg:mt-32">
+    <div className="shell py-14 lg:py-16">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <Link to="/" aria-label="NIMISHES Lab, home" className="inline-flex items-center gap-3">
+            <LogoMark className="h-9 shrink-0" />
+            <LogoWordmark className="h-7 shrink-0" />
+          </Link>
+          <p className="mt-8 font-display text-3xl font-light italic leading-tight">Quick to see, slow to trust.</p>
+          <p className="mt-4 max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground">
+            An independent AI and machine learning research lab building efficient, explainable models for high-stakes
+            domains.
           </p>
-          <p className="text-sm italic text-foreground/80">&ldquo;Quick to see, slow to trust.&rdquo;</p>
         </div>
 
-        <div>
-          <h4 className="font-heading font-semibold text-sm mb-3">Research</h4>
-          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            <Link to="/research" className="hover:text-primary transition-colors">Research Areas</Link>
-            <Link to="/publications" className="hover:text-primary transition-colors">Publications</Link>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-[1fr_1fr_1.35fr] lg:col-span-7 lg:col-start-6">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h2 className="eyebrow">{col.title}</h2>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="eyebrow">Contact</h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <a href={`mailto:${LAB_EMAIL}`} className={`${linkClass} break-words`}>
+                  {LAB_EMAIL}
+                </a>
+              </li>
+              <li>
+                <Link to="/contact" className={linkClass}>
+                  Contact form
+                </Link>
+              </li>
+              <li className="text-sm text-muted-foreground">Bangladesh (Remote)</li>
+            </ul>
           </div>
-        </div>
-
-        <div>
-          <h4 className="font-heading font-semibold text-sm mb-3">Lab</h4>
-          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            <Link to="/about" className="hover:text-primary transition-colors">About</Link>
-            <Link to="/people" className="hover:text-primary transition-colors">People</Link>
-            <Link to="/join" className="hover:text-primary transition-colors">Join Us</Link>
-            <Link to="/news" className="hover:text-primary transition-colors">News</Link>
-          </div>
-        </div>
-
-        <div>
-          <h4 className="font-heading font-semibold text-sm mb-3">Contact</h4>
-          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            <a href="mailto:nimisheslab72@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors"><Mail size={14} /> nimisheslab72@gmail.com</a>
-            <span className="flex items-center gap-2"><MapPin size={14} /> Bangladesh (Remote)</span>
-          </div>
-        </div>
+        </nav>
       </div>
 
-      <div className="border-t border-border mt-8 pt-8 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} NIMISHES Lab. All rights reserved.
+      <div className="mt-14 flex flex-col gap-2 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="eyebrow">© {new Date().getFullYear()} NIMISHES Lab. All rights reserved.</p>
+        <p className="eyebrow">Independent AI &amp; ML research</p>
       </div>
     </div>
   </footer>

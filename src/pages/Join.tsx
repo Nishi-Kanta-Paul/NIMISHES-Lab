@@ -1,94 +1,117 @@
 import { useForm, ValidationError } from "@formspree/react";
-import { motion } from "framer-motion";
-import { Briefcase, Heart, Send } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Layout from "@/components/Layout";
-import SectionHeading from "@/components/SectionHeading";
+import Reveal from "@/components/Reveal";
+import { PageHeader, SectionHead } from "@/components/editorial";
 
 const roles = [
   {
-    icon: Briefcase,
     title: "Research Intern",
     desc: "Work on active projects in computer vision, time-series modelling, efficient architectures, or explainable AI. Ideal for undergraduate or graduate students with Python and ML experience.",
   },
   {
-    icon: Heart,
     title: "Volunteer Contributor",
-    desc: "Contribute to open-source tools, dataset curation, or documentation. No formal ML background required  enthusiasm and willingness to learn are what matter most.",
+    desc: "Contribute to open-source tools, dataset curation, or documentation. No formal ML background required; enthusiasm and willingness to learn are what matter most.",
   },
 ];
+
+const errorClass = "mt-1.5 text-xs text-destructive";
 
 const Join = () => {
   const [state, handleSubmit] = useForm("xzdoeadv");
 
   return (
     <Layout>
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="Join Us" subtitle="We welcome researchers, students, and collaborators passionate about efficient, explainable AI for high-stakes problems" />
-          <div className="max-w-3xl mx-auto space-y-10">
-            {/* Roles */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {roles.map((r, i) => (
-                <motion.div
-                  key={r.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="p-6 rounded-xl bg-card border border-border card-interactive"
-                >
-                  <r.icon className="h-8 w-8 text-primary mb-3" />
-                  <h3 className="font-heading font-semibold text-lg mb-2">{r.title}</h3>
-                  <p className="text-sm text-muted-foreground">{r.desc}</p>
-                </motion.div>
-              ))}
-            </div>
+      <PageHeader
+        label="Join"
+        title={
+          <>
+            Join <em className="font-light italic">the lab</em>
+          </>
+        }
+        intro="We welcome researchers, students, and collaborators passionate about efficient, explainable AI for high-stakes problems."
+      />
 
-            {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="p-6 rounded-xl bg-card border border-border card-interactive"
+      {/* Roles */}
+      <section className="shell mt-16 lg:mt-24">
+        <SectionHead index="01" label="Open roles" title="Ways to take part" />
+        <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12">
+          {roles.map((r, i) => (
+            <Reveal
+              key={r.title}
+              delay={i * 0.06}
+              className={`border-t pt-5 lg:col-span-4 ${i === 0 ? "lg:col-start-4" : ""}`}
             >
-              <h3 className="font-heading font-semibold text-lg mb-4">Apply / Get in Touch</h3>
-              {state.succeeded ? (
-                <p className="text-primary text-sm">Thank you for your interest! We'll be in touch.</p>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-4"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <input type="text" name="name" placeholder="Full Name" required className="w-full px-4 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary" />
-                      <ValidationError field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />
-                    </div>
-                    <div>
-                      <input type="email" name="email" placeholder="Email" required className="w-full px-4 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary" />
-                      <ValidationError field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />
-                    </div>
+              <p className="font-mono text-xs text-primary lining-nums">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 font-display text-2xl font-normal leading-snug">{r.title}</h3>
+              <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted-foreground">{r.desc}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Form */}
+      <section className="shell mt-24 lg:mt-32">
+        <SectionHead
+          index="02"
+          label="Apply"
+          title="Apply or get in touch"
+          intro="Tell us a little about your background and what you would like to work on."
+        />
+        <div className="mt-10 grid lg:mt-12 lg:grid-cols-12 lg:gap-x-8">
+          <Reveal className="lg:col-span-6 lg:col-start-4">
+            {state.succeeded ? (
+              <p className="border-l-2 border-primary pl-4 font-display text-xl leading-snug">
+                Thank you for your interest! We'll be in touch.
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="join-name" className="field-label">
+                      Full name
+                    </label>
+                    <input id="join-name" type="text" name="name" required autoComplete="name" className="field" />
+                    <ValidationError field="name" errors={state.errors} className={errorClass} />
                   </div>
                   <div>
-                    <select name="role" className="w-full px-4 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-primary">
-                      <option value="Research Intern">Research Intern</option>
-                      <option value="Volunteer Contributor">Volunteer Contributor</option>
-                      <option value="Collaboration Inquiry">Collaboration Inquiry</option>
-                    </select>
-                    <ValidationError field="role" errors={state.errors} className="text-red-500 text-xs mt-1" />
+                    <label htmlFor="join-email" className="field-label">
+                      Email
+                    </label>
+                    <input id="join-email" type="email" name="email" required autoComplete="email" className="field" />
+                    <ValidationError field="email" errors={state.errors} className={errorClass} />
                   </div>
-                  <div>
-                    <textarea name="message" placeholder="Brief message about your background and interests" rows={4} className="w-full px-4 py-2.5 rounded-lg bg-secondary border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none" />
-                    <ValidationError field="message" errors={state.errors} className="text-red-500 text-xs mt-1" />
-                  </div>
-                  <button type="submit" disabled={state.submitting} className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-opacity text-sm disabled:opacity-50">
-                    <Send size={16} /> {state.submitting ? "Sending..." : "Submit"}
-                  </button>
-                </form>
-              )}
-            </motion.div>
-          </div>
+                </div>
+                <div>
+                  <label htmlFor="join-role" className="field-label">
+                    Interested in
+                  </label>
+                  <select id="join-role" name="role" className="field">
+                    <option value="Research Intern">Research Intern</option>
+                    <option value="Volunteer Contributor">Volunteer Contributor</option>
+                    <option value="Collaboration Inquiry">Collaboration Inquiry</option>
+                  </select>
+                  <ValidationError field="role" errors={state.errors} className={errorClass} />
+                </div>
+                <div>
+                  <label htmlFor="join-message" className="field-label">
+                    Message
+                  </label>
+                  <textarea
+                    id="join-message"
+                    name="message"
+                    placeholder="Brief message about your background and interests"
+                    rows={5}
+                    className="field resize-none"
+                  />
+                  <ValidationError field="message" errors={state.errors} className={errorClass} />
+                </div>
+                <button type="submit" disabled={state.submitting} className="btn-ink disabled:opacity-50">
+                  {state.submitting ? "Sending..." : "Submit"} <ArrowRight size={16} aria-hidden />
+                </button>
+              </form>
+            )}
+          </Reveal>
         </div>
       </section>
     </Layout>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, Maximize2, PenLine, type LucideIcon } from "lucide-react";
+import { Maximize2, Search } from "lucide-react";
 import Layout from "@/components/Layout";
-import SectionHeading from "@/components/SectionHeading";
+import { FilterTabs, MetaLink, PageHeader } from "@/components/editorial";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Status = "Accepted" | "Under Review" | "In Preparation";
@@ -45,7 +45,6 @@ type Paper = {
 
 type Section = {
   status: Status;
-  icon: LucideIcon;
   blurb: string;
   papers: Paper[];
 };
@@ -65,7 +64,6 @@ const COUPLED_PAGE = `${PROJECT_PAGES}/coupled-or-independent/`;
 const sections: Section[] = [
   {
     status: "Accepted",
-    icon: CheckCircle2,
     blurb: "Accepted for presentation at IEEE and international conferences and workshops in 2026 and 2027.",
     papers: [
       {
@@ -167,7 +165,6 @@ const sections: Section[] = [
   },
   {
     status: "Under Review",
-    icon: Clock,
     blurb: "Submitted to IPMI 2027, MIDL 2027, IEEE ISBI 2027, and two AAAI 2027 workshops.",
     papers: [
       {
@@ -255,7 +252,6 @@ const sections: Section[] = [
   },
   {
     status: "In Preparation",
-    icon: PenLine,
     blurb: "Manuscript in preparation.",
     papers: [
       {
@@ -268,18 +264,19 @@ const sections: Section[] = [
   },
 ];
 
-const totalPapers = sections.reduce((n, s) => n + s.papers.length, 0);
+/** Lower-case and strip accents, so "muller" finds "Müller". */
+const normalize = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
-const filters: { label: Filter; count: number }[] = [
-  { label: "All", count: totalPapers },
-  ...sections.map((s) => ({ label: s.status, count: s.papers.length })),
-];
+const searchText = (p: Paper) => normalize([p.tag, p.title, p.authors, p.venue].join(" "));
 
 const metricBadge =
-  "inline-block align-middle font-body text-xs font-semibold px-1.5 py-0.5 rounded border bg-violet-500/10 text-violet-700 border-violet-600/30 dark:text-violet-300 dark:border-violet-400/25";
+  "inline-block align-middle font-mono text-[11px] font-medium uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-sm border bg-violet-500/10 text-violet-700 border-violet-600/30 dark:text-violet-300 dark:border-violet-400/25";
 
-const PaperLinks = ({ paper }: { paper: Paper }) => {
-  const link = "text-primary hover:underline";
+const PaperLinks = ({ paper, onFigure }: { paper: Paper; onFigure?: (trigger: HTMLElement) => void }) => {
   const paperUrl = paper.arxiv ?? paper.pdf;
   // Shown in this order; a link is left out until the paper has it.
   const links: [label: string, href: string | undefined][] = [
@@ -291,28 +288,40 @@ const PaperLinks = ({ paper }: { paper: Paper }) => {
     ["Video", paper.video],
   ];
   return (
-    <p className="text-sm mt-2 flex flex-wrap gap-x-3 gap-y-1">
+    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
       {!paperUrl && (
-        <span>
-          [
-          <a
+        <li>
+          <MetaLink
             href={`mailto:${LAB_EMAIL}?subject=${encodeURIComponent(`Manuscript request: ${paper.title}`)}`}
-            className={link}
+            external={false}
           >
             Request PDF
-          </a>
-          ]
-        </span>
+          </MetaLink>
+        </li>
       )}
       {links.map(
         ([label, href]) =>
           href && (
-            <span key={label}>
-              [<a href={href} target="_blank" rel="noreferrer" className={link}>{label}</a>]
-            </span>
+            <li key={label}>
+              <MetaLink href={href}>{label}</MetaLink>
+            </li>
           ),
       )}
-    </p>
+      {/* Below lg the thumbnail is hidden; the figure opens from here instead. */}
+      {onFigure && (
+        <li className="lg:hidden">
+          <button
+            type="button"
+            onClick={(event) => onFigure(event.currentTarget)}
+            aria-haspopup="dialog"
+            className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-[0.1em] text-primary hover:underline hover:underline-offset-4"
+          >
+            Figure
+            <Maximize2 size={11} aria-hidden />
+          </button>
+        </li>
+      )}
+    </ul>
   );
 };
 
@@ -335,7 +344,7 @@ const FigureThumb = ({ figure, onOpen }: { figure: Figure; onOpen: (thumb: HTMLE
       onClick={handleClick}
       aria-haspopup="dialog"
       aria-label={`Enlarge the ${figure.name} figure`}
-      className="group relative block aspect-[2/1] cursor-zoom-in overflow-hidden rounded-lg border border-border bg-white p-1.5 transition-[border-color,box-shadow] hover:border-primary/60 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="figure-plate group relative aspect-[2/1] cursor-zoom-in overflow-hidden p-1.5 transition-[border-color] duration-200 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {/* The figures are drawn on white, so the tile stays white in dark mode too. */}
       <img
@@ -347,9 +356,9 @@ const FigureThumb = ({ figure, onOpen }: { figure: Figure; onOpen: (thumb: HTMLE
       />
       <span
         aria-hidden="true"
-        className="absolute bottom-1.5 right-1.5 flex h-[22px] w-[22px] items-center justify-center rounded border border-black/20 bg-white/90 text-slate-600 transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-primary-foreground"
+        className="absolute bottom-1 right-1 flex h-[18px] w-[18px] items-center justify-center rounded-sm border border-black/20 bg-white/90 text-slate-600 transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-primary-foreground"
       >
-        <Maximize2 size={11} />
+        <Maximize2 size={10} />
       </span>
     </a>
   );
@@ -372,28 +381,20 @@ const FigurePopup = ({ figure, paperLink }: { figure: Figure; paperLink?: string
     };
   }, [figure]);
 
-  const link = "text-primary hover:underline";
-
   return (
     <>
       <div className="border-b border-border px-5 py-3.5 pr-12">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{figure.label}</p>
-        <DialogTitle className="font-heading mt-1 text-lg leading-snug">{figure.name}</DialogTitle>
+        <p className="eyebrow">{figure.label}</p>
+        <DialogTitle className="mt-1 font-display text-2xl font-normal leading-snug">{figure.name}</DialogTitle>
       </div>
       <div className="bg-white p-4">
         <img src={src} alt={figure.alt} className="block h-auto max-h-[68vh] w-full object-contain" />
       </div>
       <div className="border-t border-border px-5 py-3.5">
         <DialogDescription className="leading-relaxed">{figure.caption}</DialogDescription>
-        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-          {paperLink && (
-            <a href={paperLink} target="_blank" rel="noreferrer" className={link}>
-              Read the paper
-            </a>
-          )}
-          <a href={figurePath(figure)} target="_blank" rel="noreferrer" className={link}>
-            Open full size
-          </a>
+        <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          {paperLink && <MetaLink href={paperLink}>Read the paper</MetaLink>}
+          <MetaLink href={figurePath(figure)}>Open full size</MetaLink>
         </p>
       </div>
     </>
@@ -402,69 +403,101 @@ const FigurePopup = ({ figure, paperLink }: { figure: Figure; paperLink?: string
 
 const Publications = () => {
   const [active, setActive] = useState<Filter>("All");
-  const visible = active === "All" ? sections : sections.filter((s) => s.status === active);
+  const [query, setQuery] = useState("");
+  const q = normalize(query.trim());
+  // Search first, then the status tab; tab counts follow the search.
+  const matched = sections.map((s) => ({ ...s, papers: q ? s.papers.filter((p) => searchText(p).includes(q)) : s.papers }));
+  const filters: { value: Filter; count: number }[] = [
+    { value: "All", count: matched.reduce((n, s) => n + s.papers.length, 0) },
+    ...matched.map((s) => ({ value: s.status, count: s.papers.length })),
+  ];
+  const visible = matched.filter((s) => (active === "All" || s.status === active) && s.papers.length > 0);
   // The selected paper outlives `popupOpen` so the popup keeps its content while it fades out.
   const [selected, setSelected] = useState<Paper | null>(null);
   const [popupOpen, setPopupOpen] = useState(false);
   const openedFrom = useRef<HTMLElement | null>(null);
+  const openFigure = (paper: Paper, trigger: HTMLElement) => {
+    openedFrom.current = trigger;
+    setSelected(paper);
+    setPopupOpen(true);
+  };
 
   return (
     <Layout>
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Publications"
-            subtitle="Peer-reviewed and in-progress research across computer vision, signal modelling, efficient architectures, and trustworthy AI."
-          />
+      <PageHeader
+        label="Publications"
+        title="Publications"
+        intro="Peer-reviewed and in-progress research across computer vision, signal modelling, efficient architectures, and trustworthy AI."
+      />
 
-          {/* Filter */}
-          <div className="max-w-4xl mx-auto mb-12 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter publications">
-            {filters.map((f) => {
-              const on = active === f.label;
-              return (
-                <button
-                  key={f.label}
-                  type="button"
-                  onClick={() => setActive(f.label)}
-                  aria-pressed={on}
-                  className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    on
-                      ? "bg-primary text-primary-foreground border-primary"
-                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
-                  }`}
-                >
-                  {f.label} <span className={on ? "opacity-80" : "opacity-70"}>({f.count})</span>
-                </button>
-              );
-            })}
+      <section className="shell mt-12 lg:mt-16">
+        {/* Toolbar: stays under the navbar on large screens while the list scrolls */}
+        <div className="z-30 bg-background/95 backdrop-blur-md lg:sticky lg:top-16 lg:pt-3">
+          <div className="flex flex-col-reverse gap-2 shadow-[inset_0_-1px_0_hsl(var(--border))] lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+            <FilterTabs<Filter>
+              label="Filter publications by status"
+              options={filters}
+              active={active}
+              onChange={setActive}
+              className="shadow-none"
+            />
+            <div className="relative w-full lg:mb-2 lg:w-72">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search title, author, or venue"
+                aria-label="Search publications"
+                className="field py-2 pl-9"
+              />
+            </div>
           </div>
+        </div>
 
-          <div className="max-w-4xl mx-auto space-y-12">
+        {visible.length === 0 ? (
+          <div className="mt-10 border-t border-foreground pt-6">
+            <p className="font-display text-2xl">No papers match &ldquo;{query.trim()}&rdquo;.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setActive("All");
+              }}
+              className="mt-4 text-sm font-medium underline decoration-border underline-offset-[6px] hover:text-primary hover:decoration-primary"
+            >
+              Clear search
+            </button>
+          </div>
+        ) : (
+          <div className="mt-10 space-y-16 lg:mt-12">
             {visible.map((section) => (
-              <div key={section.status}>
-                <div className="flex items-center gap-2 mb-1">
-                  <section.icon className="h-5 w-5 text-primary" />
-                  <h3 className="font-heading font-semibold text-xl">{section.status}</h3>
-                  <span className="text-xs text-muted-foreground">({section.papers.length})</span>
+              <section key={section.status}>
+                <div className="grid gap-x-8 gap-y-1 border-t border-foreground pt-5 lg:grid-cols-12">
+                  <h2 className="flex items-baseline gap-3 font-display text-2xl font-normal lg:col-span-3">
+                    {section.status}
+                    <span className="font-mono text-xs text-muted-foreground lining-nums">{section.papers.length}</span>
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-7 lg:pt-1.5">{section.blurb}</p>
                 </div>
-                <p className="text-sm text-muted-foreground mb-5">{section.blurb}</p>
 
-                <div className="space-y-4">
+                <ol className="mt-1 divide-y">
                   {section.papers.map((p, i) => (
-                    <motion.article
+                    <motion.li
                       key={`${active}-${p.title}`}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: i * 0.04 }}
-                      className={`p-5 rounded-xl bg-card border border-border card-interactive${
-                        p.figure ? " md:grid md:grid-cols-[minmax(0,1fr)_220px] md:items-center md:gap-5" : ""
-                      }`}
+                      transition={{ duration: 0.25, delay: Math.min(i, 6) * 0.03 }}
+                      className="grid gap-x-8 gap-y-1.5 py-6 lg:grid-cols-12"
                     >
-                      <div>
-                        <p className="font-heading font-semibold leading-snug">
-                          <span className="text-primary mr-2">[{p.tag}]</span>
+                      <p className="eyebrow text-primary lg:col-span-3 lg:pt-1">{p.tag}</p>
+                      <div className="min-w-0 lg:col-span-7">
+                        <h3 className="text-balance font-display text-lg font-normal leading-snug sm:text-xl sm:leading-snug">
                           {p.quartile && (
-                            <span className={`${metricBadge} mr-1.5`} title="Journal quartile ranking">
+                            <span className={`${metricBadge} mr-2`} title="Journal quartile ranking">
                               {p.quartile}
                             </span>
                           )}
@@ -474,34 +507,34 @@ const Publications = () => {
                             </span>
                           )}
                           {p.title}
-                          {/[?!.]$/.test(p.title) ? "" : "."}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">{p.authors}</p>
+                        {/* Clamped to keep rows even; the full venue shows on hover */}
+                        <p className="line-clamp-2 text-sm italic leading-relaxed text-muted-foreground lg:line-clamp-1" title={p.venue}>
+                          {p.venue}
                         </p>
-                        <p className="text-sm text-muted-foreground mt-1.5">{p.authors}.</p>
-                        <p className="text-sm italic text-muted-foreground mt-1">{p.venue}</p>
-                        <PaperLinks paper={p} />
+                        <PaperLinks paper={p} onFigure={p.figure ? (trigger) => openFigure(p, trigger) : undefined} />
                       </div>
                       {p.figure && (
-                        <div className="mt-4 md:mt-0">
-                          <FigureThumb
-                            figure={p.figure}
-                            onOpen={(thumb) => {
-                              openedFrom.current = thumb;
-                              setSelected(p);
-                              setPopupOpen(true);
-                            }}
-                          />
+                        <div className="hidden lg:col-span-2 lg:block lg:pt-1">
+                          <FigureThumb figure={p.figure} onOpen={(thumb) => openFigure(p, thumb)} />
                         </div>
                       )}
-                    </motion.article>
+                    </motion.li>
                   ))}
-                </div>
-              </div>
+                </ol>
+              </section>
             ))}
           </div>
+        )}
 
-          <p className="max-w-4xl mx-auto text-sm text-muted-foreground mt-12 text-center">
-            Manuscripts without a public preprint are not distributed publicly - write to{" "}
-            <a href={`mailto:${LAB_EMAIL}`} className="text-primary hover:underline">
+        <div className="mt-20 grid border-t pt-6 lg:grid-cols-12 lg:gap-x-8">
+          <p className="max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground lg:col-span-8 lg:col-start-4">
+            Manuscripts without a public preprint are not distributed publicly. Write to{" "}
+            <a
+              href={`mailto:${LAB_EMAIL}`}
+              className="text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
+            >
               {LAB_EMAIL}
             </a>{" "}
             and the authors will share a copy on request.
@@ -511,7 +544,7 @@ const Publications = () => {
 
       <Dialog open={popupOpen} onOpenChange={setPopupOpen}>
         <DialogContent
-          className="block max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[1180px] overflow-y-auto rounded-xl p-0 sm:rounded-xl"
+          className="block max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[1180px] overflow-y-auto rounded-md p-0 sm:rounded-md"
           onCloseAutoFocus={(event) => {
             // Without a DialogTrigger, Radix would otherwise drop focus to the page body.
             event.preventDefault();

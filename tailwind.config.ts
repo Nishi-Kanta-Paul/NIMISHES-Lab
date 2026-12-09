@@ -14,8 +14,12 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["Space Grotesk", "system-ui", "sans-serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
+        // Newsreader for display and headings, IBM Plex for UI text and metadata.
+        display: ['"Newsreader"', "Georgia", "serif"],
+        heading: ['"Newsreader"', "Georgia", "serif"],
+        body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -50,6 +54,12 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        band: {
+          DEFAULT: "hsl(var(--band))",
+          foreground: "hsl(var(--band-foreground))",
+          muted: "hsl(var(--band-muted))",
+          border: "hsl(var(--band-border))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
