@@ -252,8 +252,15 @@ const sections: Section[] = [
   },
   {
     status: "In Preparation",
-    blurb: "Manuscript in preparation.",
+    blurb: "Manuscripts in preparation.",
     papers: [
+      {
+        tag: "MICCAI 2027",
+        title:
+          "When Does Retention Prevent Correction? Evidence-Selective Updates for Medical Vision-Language Models",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
+        venue: "Target venue: Medical Image Computing and Computer Assisted Intervention (MICCAI) 2027, main conference",
+      },
       {
         tag: "IEEE Access",
         title: "Anomaly-Aware ForensiBlock: Explainable Behavioral Monitoring for Digital Evidence Access",

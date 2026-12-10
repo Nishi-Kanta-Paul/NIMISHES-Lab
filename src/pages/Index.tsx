@@ -81,14 +81,14 @@ const papers: Paper[] = [
 ];
 
 const ledger = [
-  { value: "14", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
+  { value: "15", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
   {
     value: "6",
     label: "Accepted",
     detail: "AAAI 2027 and IEEE/CVF WACV 2027 workshops, IEEE BECITHCON 2026, and iCONEECT 2026.",
   },
   { value: "7", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027, and an AAAI 2027 workshop." },
-  { value: "1", label: "In preparation", detail: "Target venue: IEEE Access." },
+  { value: "2", label: "In preparation", detail: "Target venues: MICCAI 2027 and IEEE Access." },
 ];
 
 const researchAreas = [
