@@ -14,6 +14,12 @@ const kindColor: Record<NewsKind, string> = {
 
 const updates: { date: string; kind: NewsKind; title: string; desc: string }[] = [
   {
+    date: "December 2026",
+    kind: "Acceptance",
+    title: "NeuroState accepted at the NeuroAI Workshop, AAAI 2027",
+    desc: "Our work on robustly attributing transitions between neural contexts when EEG and fMRI observations are delayed or unreliable was accepted at the 2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence at AAAI 2027.",
+  },
+  {
     date: "November 2026",
     kind: "Acceptance",
     title: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027",

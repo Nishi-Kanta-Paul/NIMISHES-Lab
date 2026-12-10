@@ -15,6 +15,7 @@ const pub = {
   band2Net: { name: "Band2Net", link: "https://arxiv.org/abs/2611.01548" },
   lapis: { name: "LAPIS", link: "https://arxiv.org/abs/2610.40722" },
   forensiBlock: { name: "Anomaly-Aware ForensiBlock" },
+  neuroState: { name: "NeuroState" },
 } satisfies Record<string, PaperRef>;
 
 const areas: { title: string; desc: string; papers: PaperRef[] }[] = [
@@ -45,8 +46,8 @@ const areas: { title: string; desc: string; papers: PaperRef[] }[] = [
   },
   {
     title: "Time-Series & Signal Intelligence",
-    desc: "Learning from physiological and sensor signals, including single-channel EEG for sleep staging, wearable accelerometers for freezing-of-gait detection, and band-wise EEG connectivity graphs. We use wavelet and spectral representations, temporal context modelling, and sequence-level post-processing, evaluated under subject-independent protocols that test genuine generalisation.",
-    papers: [pub.sleepEffFormer, pub.waveFoG, pub.band2Net],
+    desc: "Learning from physiological and sensor signals, including single-channel EEG for sleep staging, wearable accelerometers for freezing-of-gait detection, band-wise EEG connectivity graphs, and simultaneous EEG and fMRI recordings whose observations arrive delayed or unreliable. We use wavelet and spectral representations, temporal context modelling, and sequence-level post-processing, evaluated under subject-independent protocols that test genuine generalisation.",
+    papers: [pub.sleepEffFormer, pub.waveFoG, pub.band2Net, pub.neuroState],
   },
   {
     title: "Explainable & Trustworthy AI",

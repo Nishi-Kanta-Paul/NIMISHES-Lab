@@ -67,6 +67,13 @@ const sections: Section[] = [
     blurb: "Accepted for presentation at IEEE and international conferences and workshops in 2026 and 2027.",
     papers: [
       {
+        tag: "AAAI 2027 Workshop",
+        title:
+          "NeuroState: Robust Attribution of Neural Context Transitions under Delayed and Unreliable EEG–fMRI Observations",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul",
+        venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
+      },
+      {
         tag: "WACV 2027 Workshop",
         title: "AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Trung Dong, Xiaomin Lin",
@@ -165,7 +172,7 @@ const sections: Section[] = [
   },
   {
     status: "Under Review",
-    blurb: "Submitted to IPMI 2027, MIDL 2027, IEEE ISBI 2027, and two AAAI 2027 workshops.",
+    blurb: "Submitted to IPMI 2027, MIDL 2027, IEEE ISBI 2027, and an AAAI 2027 workshop.",
     papers: [
       {
         tag: "IPMI 2027",
@@ -193,13 +200,6 @@ const sections: Section[] = [
           "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
         venue: `International Workshop on Health Intelligence (W3PHIAI), ${AAAI_2027}`,
-      },
-      {
-        tag: "AAAI 2027 Workshop",
-        title:
-          "When Less Is Safer: Low-Capacity Update Admission under Finite Replay Memory in Task-Free Image–Text Continual Learning",
-        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Essam A. Rashed",
-        venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
       },
       {
         tag: "ISBI 2027",

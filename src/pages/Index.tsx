@@ -82,8 +82,12 @@ const papers: Paper[] = [
 
 const ledger = [
   { value: "14", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
-  { value: "5", label: "Accepted", detail: "IEEE/CVF WACV 2027 workshops, IEEE BECITHCON 2026, and iCONEECT 2026." },
-  { value: "8", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027, and two AAAI 2027 workshops." },
+  {
+    value: "6",
+    label: "Accepted",
+    detail: "AAAI 2027 and IEEE/CVF WACV 2027 workshops, IEEE BECITHCON 2026, and iCONEECT 2026.",
+  },
+  { value: "7", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027, and an AAAI 2027 workshop." },
   { value: "1", label: "In preparation", detail: "Target venue: IEEE Access." },
 ];
 
@@ -125,7 +129,9 @@ const principles = [
   },
 ];
 
+/** Newest first. The home page shows the latest four; the rest live on /news. */
 const news = [
+  { date: "Dec 2026", kind: "Accepted", text: "NeuroState accepted at the NeuroAI Workshop, AAAI 2027" },
   { date: "Nov 2026", kind: "Accepted", text: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027" },
   { date: "Nov 2026", kind: "Accepted", text: "“Coupled or Independent?” accepted at the FABRIC Workshop, IEEE/CVF WACV 2027" },
   { date: "Apr 2026", kind: "Milestone", text: "NIMISHES Lab officially launches as an independent research initiative" },
@@ -238,7 +244,7 @@ const Index = () => (
         index="02"
         label="Publications"
         title="Selected papers"
-        intro="Recently accepted work. Eight more manuscripts are under review at IPMI, MIDL, IEEE ISBI, and AAAI 2027 workshops."
+        intro="Recently accepted work. Seven more manuscripts are under review at IPMI, MIDL, IEEE ISBI, and an AAAI 2027 workshop."
         action={<TextLink to="/publications">All publications</TextLink>}
       />
       <ol className="mt-12 divide-y lg:mt-16">
@@ -348,7 +354,7 @@ const Index = () => (
         <Reveal className="lg:col-span-7">
           <ColumnHead index="04" label="News" title="Latest updates" action={<TextLink to="/news">All news</TextLink>} />
           <ul className="mt-8 divide-y">
-            {news.map((n) => (
+            {news.slice(0, 4).map((n) => (
               <li key={n.text} className="grid gap-2 py-6 first:pt-2 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
                 <p className="eyebrow pt-1">{n.date}</p>
                 <div>
