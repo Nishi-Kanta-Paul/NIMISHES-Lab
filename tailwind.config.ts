@@ -15,10 +15,11 @@ export default {
     extend: {
       fontFamily: {
         // Newsreader for display and headings, IBM Plex for UI text and metadata.
-        display: ['"Newsreader"', "Georgia", "serif"],
-        heading: ['"Newsreader"', "Georgia", "serif"],
-        body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
-        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        display: ['"Newsreader"', '"Noto Serif Bengali"', "Georgia", "serif"],
+        heading: ['"Newsreader"', '"Noto Serif Bengali"', "Georgia", "serif"],
+        // Noto Sans Bengali only supplies the Bengali glyphs (e.g. the lab's Bengali name).
+        body: ['"IBM Plex Sans"', '"Noto Sans Bengali"', "system-ui", "sans-serif"],
+        sans: ['"IBM Plex Sans"', '"Noto Sans Bengali"', "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {

@@ -178,7 +178,7 @@ const sections: Section[] = [
         tag: "IPMI 2027",
         title:
           "Preserving Decisions, Not Gradients: Boundary-Margin Functional Memory for Replay-Free Continual Medical Image Segmentation",
-        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Ciro Russo, Claudio Marrocco",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Ciro Russo, Claudio Marrocco",
         venue: IPMI_2027,
       },
       {
@@ -263,7 +263,8 @@ const sections: Section[] = [
       },
       {
         tag: "IEEE Access",
-        title: "Anomaly-Aware ForensiBlock: Explainable Behavioral Monitoring for Digital Evidence Access",
+        title:
+          "Anomaly-Aware ForensiBlock: Accountable and Explainable Detection of Insider Misuse in Blockchain-Based Digital Evidence Access",
         authors: "Asma Jodeiri Akbarfam, Nishi Kanta Paul, Shereen Ismail",
         venue: "Target venue: IEEE Access",
       },

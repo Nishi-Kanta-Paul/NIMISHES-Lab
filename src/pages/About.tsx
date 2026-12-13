@@ -17,7 +17,7 @@ const sections = [
   },
   {
     label: "Our story",
-    text: "NIMISHES Lab was founded in 2026 as an independent research initiative focused on rethinking how AI systems are built and deployed under real constraints. Motivated by the gap between benchmark results and working systems, the lab emphasizes practical, scalable solutions over purely theoretical advances. Starting as a small initiative, we aim to grow into a collaborative research hub tackling problems where model efficiency, interpretability, and honest evaluation actually decide whether a system is usable.",
+    text: "NIMISHES Lab was founded in Bangladesh in 2026 as a small independent initiative, so that early-career researchers could keep doing research outside a graduate programme, with mentors abroad guiding the work remotely. So far, our work uses public datasets. In the long term, we hope to work with hospitals in Bangladesh, many of which have limited computing resources, and to test models developed elsewhere on local data together with our collaborators in other countries.",
   },
 ];
 

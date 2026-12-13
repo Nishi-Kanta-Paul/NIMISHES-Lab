@@ -121,7 +121,7 @@ const researchAreas = [
 const principles = [
   {
     phrase: "Quick to see.",
-    text: "We want our models to be fast and light enough to run where computing resources are limited, so we design under hard parameter, latency, and FLOP budgets from the start.",
+    text: "We want our models to be fast and light enough to run where computing resources are limited, as in many hospitals in Bangladesh, so we design under hard parameter, latency, and FLOP budgets from the start.",
   },
   {
     phrase: "Slow to trust.",
@@ -179,6 +179,16 @@ const Index = () => (
             <br />
             <em className="font-light italic">slow to trust.</em>
           </h1>
+          {/* The lab's Bengali name, set large so it is noticed, with its meaning underneath. */}
+          <div className="mt-8 max-w-xl border-l-2 border-primary pl-5">
+            <p lang="bn" className="font-display text-[2.1rem] leading-tight text-foreground sm:text-[2.5rem]">
+              নিমিশেষ
+            </p>
+            <p className="mt-2 text-pretty text-base leading-relaxed text-muted-foreground">
+              Our name (nimishes) comes from the Bengali <span lang="bn" className="text-foreground">নিমিষ</span>,
+              &ldquo;the blink of an eye&rdquo;.
+            </p>
+          </div>
           <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
             We build efficient, explainable deep learning systems and agentic AI for medicine and other high-stakes
             decisions: models small enough to deploy, transparent enough to trust, and evaluated honestly enough to
