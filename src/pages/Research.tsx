@@ -14,6 +14,8 @@ const pub = {
   apedCxr: { name: "APED-CXR", link: "https://arxiv.org/abs/2610.29740" },
   band2Net: { name: "Band2Net", link: "https://arxiv.org/abs/2611.01548" },
   lapis: { name: "LAPIS", link: "https://arxiv.org/abs/2610.40722" },
+  comafPolyp: { name: "CoMAF-Polyp", link: "/papers/CoMAF-Polyp.pdf" },
+  decidingBeforeRefining: { name: "Deciding Before Refining", link: "/papers/Deciding-Before-Refining.pdf" },
   forensiBlock: { name: "Anomaly-Aware ForensiBlock" },
   neuroState: { name: "NeuroState" },
 } satisfies Record<string, PaperRef>;
@@ -42,7 +44,7 @@ const areas: { title: string; desc: string; papers: PaperRef[] }[] = [
   {
     title: "Computer Vision & Medical Imaging",
     desc: "Classification, localization, and segmentation on images: diabetic retinopathy grading, weakly supervised disease grounding on chest X-rays with few box labels, and semantic segmentation under underwater degradation.",
-    papers: [pub.apedCxr, pub.drLiteNet, pub.aquaProbe],
+    papers: [pub.apedCxr, pub.drLiteNet, pub.aquaProbe, pub.comafPolyp, pub.decidingBeforeRefining],
   },
   {
     title: "Time-Series & Signal Intelligence",
@@ -62,12 +64,12 @@ const areas: { title: string; desc: string; papers: PaperRef[] }[] = [
   {
     title: "Imbalanced & Data-Efficient Learning",
     desc: "Handling skewed, long-tailed, and label-scarce data as a first-class problem: synthetic minority generation in feature space, cost-sensitive objectives, learning to localize from few box annotations, and evaluation metrics that do not flatter a majority-class predictor.",
-    papers: [pub.drLiteNet, pub.waveFoG, pub.apedCxr, pub.forensiBlock],
+    papers: [pub.drLiteNet, pub.waveFoG, pub.apedCxr, pub.forensiBlock, pub.comafPolyp],
   },
   {
     title: "Rigorous Evaluation & Reproducibility",
     desc: "Treating experimental design as part of the contribution: subject- and patient-disjoint splits, external held-out test sets, confidence intervals and significance tests with multiple-comparison correction, and baselines that share identical folds and preprocessing.",
-    papers: [pub.sleepEffFormer, pub.band2Net, pub.coupled],
+    papers: [pub.sleepEffFormer, pub.band2Net, pub.coupled, pub.decidingBeforeRefining],
   },
 ];
 

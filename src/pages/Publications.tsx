@@ -193,6 +193,7 @@ const sections: Section[] = [
         title: "CoMAF-Polyp: Calibrated Pseudo-Label Fusion for Semi-Supervised Polyp Segmentation",
         authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Essam A. Rashed",
         venue: MIDL_2027,
+        pdf: "/papers/CoMAF-Polyp.pdf",
       },
       {
         tag: "MIDL 2027",
@@ -200,6 +201,7 @@ const sections: Section[] = [
           "Deciding Before Refining: When Does Predicting a Refiner's Benefit Pay Off in Medical Image Segmentation?",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Henning Müller",
         venue: MIDL_2027,
+        pdf: "/papers/Deciding-Before-Refining.pdf",
       },
       {
         tag: "ISBI 2027",
