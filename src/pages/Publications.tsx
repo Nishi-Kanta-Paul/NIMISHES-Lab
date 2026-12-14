@@ -74,6 +74,13 @@ const sections: Section[] = [
         venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
       },
       {
+        tag: "AAAI 2027 Workshop",
+        title:
+          "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
+        venue: `11th International Workshop on Health Intelligence (W3PHIAI), ${AAAI_2027}`,
+      },
+      {
         tag: "WACV 2027 Workshop",
         title: "AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Trung Dong, Xiaomin Lin",
@@ -172,7 +179,7 @@ const sections: Section[] = [
   },
   {
     status: "Under Review",
-    blurb: "Submitted to IPMI 2027, MIDL 2027, IEEE ISBI 2027, and an AAAI 2027 workshop.",
+    blurb: "Submitted to IPMI 2027, MIDL 2027, and IEEE ISBI 2027.",
     papers: [
       {
         tag: "IPMI 2027",
@@ -193,13 +200,6 @@ const sections: Section[] = [
           "Deciding Before Refining: When Does Predicting a Refiner's Benefit Pay Off in Medical Image Segmentation?",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Henning Müller",
         venue: MIDL_2027,
-      },
-      {
-        tag: "AAAI 2027 Workshop",
-        title:
-          "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
-        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
-        venue: `International Workshop on Health Intelligence (W3PHIAI), ${AAAI_2027}`,
       },
       {
         tag: "ISBI 2027",

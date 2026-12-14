@@ -83,11 +83,11 @@ const papers: Paper[] = [
 const ledger = [
   { value: "15", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
   {
-    value: "6",
+    value: "7",
     label: "Accepted",
     detail: "AAAI 2027 and IEEE/CVF WACV 2027 workshops, IEEE BECITHCON 2026, and iCONEECT 2026.",
   },
-  { value: "7", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027, and an AAAI 2027 workshop." },
+  { value: "6", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027." },
   { value: "2", label: "In preparation", detail: "Target venues: MICCAI 2027 and IEEE Access." },
 ];
 
@@ -131,6 +131,11 @@ const principles = [
 
 /** Newest first. The home page shows the latest four; the rest live on /news. */
 const news = [
+  {
+    date: "Dec 2026",
+    kind: "Accepted",
+    text: "“When Is Accuracy Enough?” accepted at the Health Intelligence Workshop (W3PHIAI), AAAI 2027",
+  },
   { date: "Dec 2026", kind: "Accepted", text: "NeuroState accepted at the NeuroAI Workshop, AAAI 2027" },
   { date: "Nov 2026", kind: "Accepted", text: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027" },
   { date: "Nov 2026", kind: "Accepted", text: "“Coupled or Independent?” accepted at the FABRIC Workshop, IEEE/CVF WACV 2027" },
@@ -254,7 +259,7 @@ const Index = () => (
         index="02"
         label="Publications"
         title="Selected papers"
-        intro="Recently accepted work. Seven more manuscripts are under review at IPMI, MIDL, IEEE ISBI, and an AAAI 2027 workshop."
+        intro="Recently accepted work. Six more manuscripts are under review at IPMI, MIDL, and IEEE ISBI 2027."
         action={<TextLink to="/publications">All publications</TextLink>}
       />
       <ol className="mt-12 divide-y lg:mt-16">
