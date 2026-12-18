@@ -81,13 +81,13 @@ const papers: Paper[] = [
 ];
 
 const ledger = [
-  { value: "15", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
+  { value: "16", label: "Manuscripts", detail: "Across medical imaging, biosignals, and trustworthy AI." },
   {
     value: "7",
     label: "Accepted",
     detail: "AAAI 2027 and IEEE/CVF WACV 2027 workshops, IEEE BECITHCON 2026, and iCONEECT 2026.",
   },
-  { value: "6", label: "Under review", detail: "IPMI, MIDL, and IEEE ISBI 2027." },
+  { value: "7", label: "Under review", detail: "BMC Bioinformatics, IPMI, MIDL, and IEEE ISBI 2027." },
   { value: "2", label: "In preparation", detail: "Target venues: MICCAI 2027 and IEEE Access." },
 ];
 
@@ -259,7 +259,7 @@ const Index = () => (
         index="02"
         label="Publications"
         title="Selected papers"
-        intro="Recently accepted work. Six more manuscripts are under review at IPMI, MIDL, and IEEE ISBI 2027."
+        intro="Recently accepted work. Seven more manuscripts are under review at BMC Bioinformatics, IPMI, MIDL, and IEEE ISBI 2027."
         action={<TextLink to="/publications">All publications</TextLink>}
       />
       <ol className="mt-12 divide-y lg:mt-16">

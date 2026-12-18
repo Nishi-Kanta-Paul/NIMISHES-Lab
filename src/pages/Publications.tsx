@@ -24,6 +24,8 @@ type Paper = {
   tag: string;
   title: string;
   authors: string;
+  /** Asterisks on author names indicate equal contribution. */
+  equalContribution?: boolean;
   /** Full venue line. */
   venue: string;
   /** Journal quartile ranking, for journals only. */
@@ -179,8 +181,17 @@ const sections: Section[] = [
   },
   {
     status: "Under Review",
-    blurb: "Submitted to IPMI 2027, MIDL 2027, and IEEE ISBI 2027.",
+    blurb: "Submitted to BMC Bioinformatics, IPMI 2027, MIDL 2027, and IEEE ISBI 2027.",
     papers: [
+      {
+        tag: "BMC Bioinformatics",
+        title:
+          "LCM-UNet: Scale-Selective Mamba with Reparameterizable Multi-Basis Local Modeling for Lightweight Skin Lesion Segmentation",
+        authors: "Md Shihabul Islam Shovo*, Nishi Kanta Paul*, Dip Kumar Saha, Kishor Morol, Tze Hui Liew",
+        equalContribution: true,
+        venue: "BMC Bioinformatics — under review",
+        arxiv: "https://arxiv.org/abs/2611.04409",
+      },
       {
         tag: "IPMI 2027",
         title:
@@ -519,6 +530,9 @@ const Publications = () => {
                           {p.title}
                         </h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-foreground/80">{p.authors}</p>
+                        {p.equalContribution && (
+                          <p className="text-sm leading-relaxed text-muted-foreground">*Equal contribution; joint first authors.</p>
+                        )}
                         {/* Clamped to keep rows even; the full venue shows on hover */}
                         <p className="line-clamp-2 text-sm italic leading-relaxed text-muted-foreground lg:line-clamp-1" title={p.venue}>
                           {p.venue}
