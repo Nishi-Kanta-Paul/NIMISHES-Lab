@@ -185,7 +185,7 @@ const sections: Section[] = [
         tag: "IPMI 2027",
         title:
           "Preserving Decisions, Not Gradients: Boundary-Margin Functional Memory for Replay-Free Continual Medical Image Segmentation",
-        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Ciro Russo, Claudio Marrocco",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Ciro Russo, Claudio Marrocco",
         venue: IPMI_2027,
       },
       {
