@@ -201,9 +201,9 @@ const Index = () => (
             </p>
           </div>
           <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
-            We build efficient, explainable deep learning systems and agentic AI for medicine and other high-stakes
-            decisions: models small enough to deploy, transparent enough to trust, and evaluated honestly enough to
-            believe.
+            We develop efficient, explainable deep learning systems and agentic AI for medicine and other high-stakes
+            decisions. Our long-term goal is to work with hospitals in Bangladesh, together with our collaborators
+            abroad, on medical AI they can trust and afford.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
             <Link to="/publications" className="btn-ink">
