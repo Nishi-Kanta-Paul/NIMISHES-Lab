@@ -69,11 +69,23 @@ const sections: Section[] = [
     blurb: "Accepted for presentation at IEEE and international conferences and workshops in 2026 and 2027.",
     papers: [
       {
-        tag: "AAAI 2027 Workshop",
-        title:
-          "NeuroState: Robust Attribution of Neural Context Transitions under Delayed and Unreliable EEG–fMRI Observations",
-        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul",
-        venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
+        tag: "WACV 2027 Workshop",
+        title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
+        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
+        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027} · Oral`,
+        arxiv: "https://arxiv.org/abs/2610.40913",
+        code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
+        projectPage: COUPLED_PAGE,
+        poster: `${COUPLED_PAGE}static/pdf/coupled_or_independent_poster.pdf`,
+        slides: `${COUPLED_PAGE}static/pdf/coupled_or_independent_slides.pdf`,
+        figure: {
+          file: "coupled",
+          name: "Coupled or Independent?",
+          label: "System overview · Figure 1",
+          caption:
+            "The perturbed image reaches the tool channel (segmentation, BiomedCLIP retrieval) and the reasoning channel (a frozen reasoner in a ReAct loop); only the pipeline order differs. Under full-image retrieval the channels disagree and the check fires; under crop-first retrieval both fail alike and the check stays silent. The retrieved tiles and predictions illustrate modal experimental outcomes, not a logged end-to-end execution.",
+          alt: "System diagram comparing full-image and crop-first retrieval in an agentic medical vision pipeline, with a disagreement check between tool and reasoning channels.",
+        },
       },
       {
         tag: "AAAI 2027 Workshop",
@@ -81,6 +93,13 @@ const sections: Section[] = [
           "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
         authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
         venue: `11th International Workshop on Health Intelligence (W3PHIAI), ${AAAI_2027}`,
+      },
+      {
+        tag: "AAAI 2027 Workshop",
+        title:
+          "NeuroState: Robust Attribution of Neural Context Transitions under Delayed and Unreliable EEG–fMRI Observations",
+        authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul",
+        venue: `2nd International Workshop on Neuro for AI & AI for Neuro: Towards Multi-Modal Natural Intelligence, ${AAAI_2027}`,
       },
       {
         tag: "WACV 2027 Workshop",
@@ -99,25 +118,6 @@ const sections: Section[] = [
           caption:
             "The measured divergence profile sets each block’s LoRA rank under a fixed budget. The rank-allocated encoder feeds a linear decoder, and a router selects among nested per-cluster prefixes when the profile is condition dependent.",
           alt: "Architecture diagram of AquaProbe: rank allocation, a frozen encoder with LoRA, a linear decoder, and conditioned routing.",
-        },
-      },
-      {
-        tag: "WACV 2027 Workshop",
-        title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
-        authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
-        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
-        arxiv: "https://arxiv.org/abs/2610.40913",
-        code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
-        projectPage: COUPLED_PAGE,
-        poster: `${COUPLED_PAGE}static/pdf/coupled_or_independent_poster.pdf`,
-        slides: `${COUPLED_PAGE}static/pdf/coupled_or_independent_slides.pdf`,
-        figure: {
-          file: "coupled",
-          name: "Coupled or Independent?",
-          label: "System overview · Figure 1",
-          caption:
-            "The perturbed image reaches the tool channel (segmentation, BiomedCLIP retrieval) and the reasoning channel (a frozen reasoner in a ReAct loop); only the pipeline order differs. Under full-image retrieval the channels disagree and the check fires; under crop-first retrieval both fail alike and the check stays silent. The retrieved tiles and predictions illustrate modal experimental outcomes, not a logged end-to-end execution.",
-          alt: "System diagram comparing full-image and crop-first retrieval in an agentic medical vision pipeline, with a disagreement check between tool and reasoning channels.",
         },
       },
       {

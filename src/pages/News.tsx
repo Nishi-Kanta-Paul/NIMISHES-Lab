@@ -16,6 +16,12 @@ const updates: { date: string; kind: NewsKind; title: string; desc: string }[] =
   {
     date: "December 2026",
     kind: "Acceptance",
+    title: "“Coupled or Independent?” selected for oral presentation at the FABRIC Workshop, IEEE/CVF WACV 2027",
+    desc: "Our study of fault coupling in agentic medical vision systems was selected for an oral presentation at the Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC) at IEEE/CVF WACV 2027.",
+  },
+  {
+    date: "December 2026",
+    kind: "Acceptance",
     title: "“When Is Accuracy Enough?” accepted at the Health Intelligence Workshop (W3PHIAI), AAAI 2027",
     desc: "Our work on choosing AI verifiers when their errors are correlated, which shows that accuracy is enough only when a verifier's answer replaces the initial prediction and not when disagreement triggers escalation to a clinician, was accepted at the 11th International Workshop on Health Intelligence (W3PHIAI) at AAAI 2027.",
   },

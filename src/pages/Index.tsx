@@ -17,17 +17,17 @@ type Paper = {
   venue: string;
   title: string;
   authors: string;
-  /** File name in public/figures (full size) and public/figures/thumb (520 px wide). */
-  figure: string;
+  /** File name in public/figures (full size) and public/figures/thumb (520 px wide). Omit when the paper has no figure. */
+  figure?: string;
   /** Intrinsic size of the full-size figure, to reserve layout space. */
-  size: [number, number];
-  alt: string;
+  size?: [number, number];
+  alt?: string;
   links: PaperLink[];
 };
 
 const papers: Paper[] = [
   {
-    venue: "IEEE/CVF WACV 2027 · FABRIC Workshop",
+    venue: "IEEE/CVF WACV 2027 · FABRIC Workshop · Oral",
     title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
     authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
     figure: "coupled",
@@ -40,42 +40,40 @@ const papers: Paper[] = [
     ],
   },
   {
-    venue: "IEEE BECITHCON 2026",
+    venue: "AAAI 2027 · W3PHIAI Workshop",
     title:
-      "SleepEffFormer: Efficient CNN-Transformer with Transition-Aware Smoothing for Single-Channel EEG Sleep Stage Classification",
-    authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Israt Jerin Esha, Adrita Rahman",
-    figure: "sleepeffformer",
-    size: [2191, 706],
-    alt: "Architecture diagram of SleepEffFormer: preprocessing, a 1D CNN tokeniser, Transformer encoder blocks, and transition-aware smoothing.",
+      "When Is Accuracy Enough? Verifiers as Replacements versus Verifiers as Tests under Correlated AI Experts",
+    authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Guanghui Wang",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2609.22148" },
-      { label: "Code", href: "https://github.com/Nishi-Kanta-Paul/SleepStage" },
+      { label: "Paper", href: "https://arxiv.org/abs/2612.28564" },
+      { label: "Code", href: "https://github.com/Shihabul-Shuvo/SDM" },
     ],
   },
   {
-    venue: "IEEE BECITHCON 2026",
+    venue: "AAAI 2027 · NeuroAI Workshop",
     title:
-      "WaveFoG: Wavelet Gated Transformer for Parkinson's Freezing of Gait Detection Using Wearable Accelerometer Signals",
-    authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Adrita Rahman, Israt Jerin Esha",
-    figure: "wavefog",
-    size: [2191, 605],
-    alt: "Architecture diagram of WaveFoG: 1D CNN, Transformer and DWT branches combined through a wavelet gate into an MLP classifier.",
+      "NeuroState: Robust Attribution of Neural Context Transitions under Delayed and Unreliable EEG–fMRI Observations",
+    authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul",
+    figure: "neurostate",
+    size: [2190, 685],
+    alt: "Overview diagram of NeuroState: EEG and fMRI features feed a switching generative model, five local hypotheses are scored, and a robust rule returns a verdict and forecast weights.",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2609.22147" },
-      { label: "Code", href: "https://github.com/Shihabul-Shuvo/WaveFoG" },
+      { label: "Paper", href: "https://arxiv.org/abs/2612.19896" },
+      { label: "Code", href: "https://github.com/Shihabul-Shuvo/NeuroState" },
+      { label: "Project page", href: `${PROJECT_PAGES}/neurostate/` },
     ],
   },
   {
-    venue: "iCONEECT 2026",
-    title:
-      "DR-LiteNet: A Lightweight Explainable Hybrid CNN Framework for Imbalanced Diabetic Retinopathy Grading via Adaptive SMOTE Fusion",
-    authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Audrija Chowdhury, Israt Jahan Esha",
-    figure: "dr-litenet",
-    size: [2190, 946],
-    alt: "Architecture diagram of DR-LiteNet: preprocessing, CNN and handcrafted feature branches, feature fusion, and a classification head with five output grades.",
+    venue: "IEEE/CVF WACV 2027 · MaCVi Workshop",
+    title: "AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images",
+    authors: "Md Shihabul Islam Shovo, Nishi Kanta Paul, Trung Dong, Xiaomin Lin",
+    figure: "aquaprobe",
+    size: [1580, 781],
+    alt: "Architecture diagram of AquaProbe: rank allocation, a frozen encoder with LoRA, a linear decoder, and conditioned routing.",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2611.04405" },
-      { label: "Code", href: "https://github.com/Nishi-Kanta-Paul/DR-LiteNet" },
+      { label: "Paper", href: "https://arxiv.org/abs/2610.40900" },
+      { label: "Code", href: "https://github.com/Shihabul-Shuvo/Aquaprobe" },
+      { label: "Project page", href: `${PROJECT_PAGES}/aquaprobe/` },
     ],
   },
 ];
@@ -131,6 +129,11 @@ const principles = [
 
 /** Newest first. The home page shows the latest four; the rest live on /news. */
 const news = [
+  {
+    date: "Dec 2026",
+    kind: "Accepted",
+    text: "“Coupled or Independent?” selected for oral presentation at the FABRIC Workshop, IEEE/CVF WACV 2027",
+  },
   {
     date: "Dec 2026",
     kind: "Accepted",
@@ -265,6 +268,7 @@ const Index = () => (
       <ol className="mt-12 divide-y lg:mt-16">
         {papers.map((p) => (
           <Reveal as="li" key={p.title} className="grid gap-6 py-9 first:pt-0 last:pb-0 md:grid-cols-12 md:gap-8 lg:py-11">
+            {p.figure && p.size && (
             <a
               href={p.links[0].href}
               target="_blank"
@@ -287,7 +291,8 @@ const Index = () => (
                 />
               </div>
             </a>
-            <div className="md:col-span-7 lg:col-span-7 lg:col-start-6">
+            )}
+            <div className={cn("md:col-span-7 lg:col-span-7 lg:col-start-6", !p.figure && "md:col-start-6")}>
               <p className="eyebrow">{p.venue}</p>
               <h3 className="mt-3 text-balance font-display text-xl font-normal leading-snug sm:text-[1.6rem] sm:leading-[1.25]">
                 <a
