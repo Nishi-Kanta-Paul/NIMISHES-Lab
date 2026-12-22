@@ -37,7 +37,7 @@ const papers: Paper[] = [
     size: [2091, 1182],
     alt: "System diagram comparing full-image and crop-first retrieval in an agentic medical vision pipeline, with a disagreement check between tool and reasoning channels.",
     links: [
-      { label: "Paper", href: "https://arxiv.org/abs/2610.40913" },
+      { label: "Paper", href: "https://openaccess.thecvf.com/content/WACV2027W/FABRIC/papers/Paul_Coupled_or_Independent_Fault_Coupling_in_Agentic_Medical_Vision_Systems_WACVW_2027_paper.pdf" },
       { label: "Code", href: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent" },
       { label: "Project page", href: `${PROJECT_PAGES}/coupled-or-independent/` },
     ],

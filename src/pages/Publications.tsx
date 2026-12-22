@@ -76,7 +76,7 @@ const sections: Section[] = [
         authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
         venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
         oral: true,
-        arxiv: "https://arxiv.org/abs/2610.40913",
+        pdf: "https://openaccess.thecvf.com/content/WACV2027W/FABRIC/papers/Paul_Coupled_or_Independent_Fault_Coupling_in_Agentic_Medical_Vision_Systems_WACVW_2027_paper.pdf",
         code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
         projectPage: COUPLED_PAGE,
         poster: `${COUPLED_PAGE}static/pdf/coupled_or_independent_poster.pdf`,

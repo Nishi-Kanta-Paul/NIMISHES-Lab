@@ -6,7 +6,7 @@ import { PageHeader, SectionHead, SectionIndex, TextLink } from "@/components/ed
 type PaperRef = { name: string; link?: string };
 
 const pub = {
-  coupled: { name: "Coupled or Independent?", link: "https://arxiv.org/abs/2610.40913" },
+  coupled: { name: "Coupled or Independent?", link: "https://openaccess.thecvf.com/content/WACV2027W/FABRIC/papers/Paul_Coupled_or_Independent_Fault_Coupling_in_Agentic_Medical_Vision_Systems_WACVW_2027_paper.pdf" },
   aquaProbe: { name: "AquaProbe", link: "https://arxiv.org/abs/2610.40900" },
   sleepEffFormer: { name: "SleepEffFormer", link: "/papers/SleepEffFormer.pdf" },
   waveFoG: { name: "WaveFoG", link: "/papers/WaveFoG.pdf" },
