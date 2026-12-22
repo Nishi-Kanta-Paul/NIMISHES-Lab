@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mic } from "lucide-react";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
 import { ColumnHead, SectionHead, TextLink } from "@/components/editorial";
@@ -23,11 +23,14 @@ type Paper = {
   size?: [number, number];
   alt?: string;
   links: PaperLink[];
+  /** Selected for an oral presentation; shown as a highlighted badge next to the venue. */
+  oral?: boolean;
 };
 
 const papers: Paper[] = [
   {
-    venue: "IEEE/CVF WACV 2027 · FABRIC Workshop · Oral",
+    venue: "IEEE/CVF WACV 2027 · FABRIC Workshop",
+    oral: true,
     title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
     authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
     figure: "coupled",
@@ -293,7 +296,18 @@ const Index = () => (
             </a>
             )}
             <div className={cn("md:col-span-7 lg:col-span-7 lg:col-start-6", !p.figure && "md:col-start-6")}>
-              <p className="eyebrow">{p.venue}</p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="eyebrow">{p.venue}</p>
+                {p.oral && (
+                  <span
+                    className="inline-flex items-center gap-1 align-middle font-mono text-[11px] font-semibold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-sm border bg-amber-500/10 text-amber-800 border-amber-600/40 dark:bg-amber-400/10 dark:text-amber-300 dark:border-amber-400/40"
+                    title="Selected for an oral presentation"
+                  >
+                    <Mic size={11} aria-hidden />
+                    Oral presentation
+                  </span>
+                )}
+              </div>
               <h3 className="mt-3 text-balance font-display text-xl font-normal leading-snug sm:text-[1.6rem] sm:leading-[1.25]">
                 <a
                   href={p.links[0].href}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import { Maximize2, Search } from "lucide-react";
+import { Maximize2, Mic, Search } from "lucide-react";
 import Layout from "@/components/Layout";
 import { FilterTabs, MetaLink, PageHeader } from "@/components/editorial";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -28,6 +28,8 @@ type Paper = {
   equalContribution?: boolean;
   /** Full venue line. */
   venue: string;
+  /** Selected for an oral presentation; shown as a highlighted badge before the title. */
+  oral?: boolean;
   /** Journal quartile ranking, for journals only. */
   quartile?: "Q1" | "Q2" | "Q3" | "Q4";
   /** Journal Impact Factor, e.g. "7.7". */
@@ -72,7 +74,8 @@ const sections: Section[] = [
         tag: "WACV 2027 Workshop",
         title: "Coupled or Independent? Fault Coupling in Agentic Medical Vision Systems",
         authors: "Nishi Kanta Paul, Md Shihabul Islam Shovo, Md Mostafijur Rahman, Jamil Fayyad",
-        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027} · Oral`,
+        venue: `Workshop on Foundation AI for Biomedical Reasoning, Imaging, and Cognition (FABRIC), ${WACV_2027}`,
+        oral: true,
         arxiv: "https://arxiv.org/abs/2610.40913",
         code: "https://github.com/Nishi-Kanta-Paul/Coupled-or-Independent",
         projectPage: COUPLED_PAGE,
@@ -292,7 +295,10 @@ const normalize = (text: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
-const searchText = (p: Paper) => normalize([p.tag, p.title, p.authors, p.venue].join(" "));
+const searchText = (p: Paper) => normalize([p.tag, p.title, p.authors, p.venue, p.oral ? "oral presentation" : ""].join(" "));
+
+const oralBadge =
+  "inline-flex items-center gap-1 align-middle font-mono text-[11px] font-semibold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-sm border bg-amber-500/10 text-amber-800 border-amber-600/40 dark:bg-amber-400/10 dark:text-amber-300 dark:border-amber-400/40";
 
 const metricBadge =
   "inline-block align-middle font-mono text-[11px] font-medium uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-sm border bg-violet-500/10 text-violet-700 border-violet-600/30 dark:text-violet-300 dark:border-violet-400/25";
@@ -517,6 +523,12 @@ const Publications = () => {
                       <p className="eyebrow text-primary lg:col-span-3 lg:pt-1">{p.tag}</p>
                       <div className="min-w-0 lg:col-span-7">
                         <h3 className="text-balance font-display text-lg font-normal leading-snug sm:text-xl sm:leading-snug">
+                          {p.oral && (
+                            <span className={`${oralBadge} mr-2`} title="Selected for an oral presentation">
+                              <Mic size={11} aria-hidden />
+                              Oral presentation
+                            </span>
+                          )}
                           {p.quartile && (
                             <span className={`${metricBadge} mr-2`} title="Journal quartile ranking">
                               {p.quartile}
