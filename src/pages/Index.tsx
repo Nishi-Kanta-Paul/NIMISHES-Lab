@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Mic } from "lucide-react";
 import Layout from "@/components/Layout";
 import Reveal from "@/components/Reveal";
-import { ColumnHead, SectionHead, TextLink } from "@/components/editorial";
+import { SectionHead, TextLink } from "@/components/editorial";
 import AgentPipelineVisual from "@/components/AgentPipelineVisual";
+import CollaboratorNetwork from "@/components/CollaboratorNetwork";
 import { cn } from "@/lib/utils";
 
 /* ---------- Content ---------- */
@@ -146,25 +147,6 @@ const news = [
   { date: "Nov 2026", kind: "Accepted", text: "AquaProbe accepted at the MaCVi Workshop, IEEE/CVF WACV 2027" },
   { date: "Nov 2026", kind: "Accepted", text: "“Coupled or Independent?” accepted at the FABRIC Workshop, IEEE/CVF WACV 2027" },
   { date: "Apr 2026", kind: "Milestone", text: "NIMISHES Lab officially launches as an independent research initiative" },
-];
-
-/** Institutions of the lab's co-authors and mentors (see the People page). */
-const network = [
-  {
-    country: "USA",
-    institutions: [
-      "Washington State University",
-      "Texas Tech University",
-      "University of South Florida",
-      "Merit Network, University of Michigan",
-    ],
-  },
-  { country: "Canada", institutions: ["Toronto Metropolitan University"] },
-  { country: "Italy", institutions: ["University of Cassino and Southern Lazio"] },
-  { country: "France", institutions: ["Université d'Évry – Paris-Saclay"] },
-  { country: "Switzerland", institutions: ["HES-SO Valais-Wallis & University of Geneva"] },
-  { country: "UAE", institutions: ["Khalifa University", "American University of Sharjah"] },
-  { country: "Japan", institutions: ["University of Hyogo"] },
 ];
 
 /* ---------- Building blocks ---------- */
@@ -340,12 +322,15 @@ const Index = () => (
       </ol>
     </section>
 
-    {/* 03 Approach */}
+    {/* 03 Network */}
+    <CollaboratorNetwork />
+
+    {/* 04 Approach */}
     <section className="mt-24 bg-band text-band-foreground lg:mt-32">
       <div className="shell py-20 lg:py-28">
         <Reveal className="grid gap-x-8 gap-y-4 lg:grid-cols-12">
           <p className="eyebrow text-band-muted lg:col-span-3 lg:pt-2">
-            <span className="text-band-foreground">03</span>
+            <span className="text-band-foreground">04</span>
             <span className="mx-2 opacity-40" aria-hidden>
               /
             </span>
@@ -382,12 +367,11 @@ const Index = () => (
       </div>
     </section>
 
-    {/* 04 News + 05 Network */}
+    {/* 05 News */}
     <section className="shell mt-24 lg:mt-32">
-      <div className="grid gap-20 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="lg:col-span-7">
-          <ColumnHead index="04" label="News" title="Latest updates" action={<TextLink to="/news">All news</TextLink>} />
-          <ul className="mt-8 divide-y">
+      <SectionHead index="05" label="News" title="Latest updates" action={<TextLink to="/news">All news</TextLink>} />
+      <Reveal className="mt-8 lg:ml-[calc(25%+0.5rem)]">
+          <ul className="divide-y">
             {news.slice(0, 4).map((n) => (
               <li key={n.text} className="grid gap-2 py-6 first:pt-2 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
                 <p className="eyebrow pt-1">{n.date}</p>
@@ -398,27 +382,7 @@ const Index = () => (
               </li>
             ))}
           </ul>
-        </Reveal>
-
-        <Reveal delay={0.1} className="lg:col-span-5">
-          <ColumnHead index="05" label="Network" title="Co-authors & mentors" action={<TextLink to="/people">People</TextLink>} />
-          <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground">
-            Working with researchers at institutions in the USA, Canada, Europe, the UAE, and Japan.
-          </p>
-          <dl className="mt-6 divide-y border-y">
-            {network.map((row) => (
-              <div key={row.country} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5">
-                <dt className="eyebrow pt-px">{row.country}</dt>
-                <dd className="space-y-1 text-sm leading-snug">
-                  {row.institutions.map((name) => (
-                    <p key={name}>{name}</p>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
+      </Reveal>
     </section>
 
     {/* 06 Join */}

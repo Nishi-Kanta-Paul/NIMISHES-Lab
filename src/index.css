@@ -139,6 +139,24 @@
 }
 
 @layer components {
+  /* Institution marks stay in their original colors on white in either theme. */
+  .network-track {
+    @apply relative flex gap-4 overflow-x-auto overscroll-x-contain p-1;
+    scrollbar-width: none;
+  }
+  .network-track::-webkit-scrollbar { display: none; }
+  .network-track > li { flex: 0 0 224px; }
+  .network-card {
+    @apply flex h-full min-h-[190px] flex-col items-center rounded-md border bg-card px-4 py-5 text-center text-foreground transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring;
+  }
+  .network-logo {
+    @apply mb-4 flex h-[88px] w-full items-center justify-center rounded bg-white p-2;
+  }
+  .network-logo img { @apply h-full w-full object-contain; }
+  @media (max-width: 575px) {
+    .network-track > li { flex-basis: 78%; }
+  }
+
   /* Page frame: one measure for every section so edges line up down the page. */
   .shell {
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
